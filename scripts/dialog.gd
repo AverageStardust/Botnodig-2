@@ -25,10 +25,9 @@ func talk_towards(location: Vector2):
 	_dialog_sound.play()
 
 	var bone_count = Player.instance.get_item_count(Player.Items.BONE)
-	var slimy_bone_count = Player.instance.get_item_count(Player.Items.SLIMY_BONE)
 	var apple_count = Player.instance.get_item_count(Player.Items.APPLE)
 	
-	if bone_count + slimy_bone_count < _lines[Player.Items.BONE].threshold:
+	if bone_count < _lines[Player.Items.BONE].threshold:
 		InterfaceLayer.instance.append_dialog(_lines[Player.Items.BONE].before_lines)
 	else:
 		InterfaceLayer.instance.append_dialog(_lines[Player.Items.BONE].after_lines)
@@ -49,9 +48,8 @@ func _after_dialog():
 	time_since_talking = 0
 
 	var bone_count = Player.instance.get_item_count(Player.Items.BONE)
-	var slimy_bone_count = Player.instance.get_item_count(Player.Items.SLIMY_BONE)
 	
-	if bone_count + slimy_bone_count >= _lines[Player.Items.BONE].threshold and _alt_loads_scene != null:
+	if bone_count >= _lines[Player.Items.BONE].threshold and _alt_loads_scene != null:
 		get_tree().change_scene_to_packed(_alt_loads_scene)
 		return
 	

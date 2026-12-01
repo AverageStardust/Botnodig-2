@@ -10,6 +10,8 @@ const APPLES_DISPLAY_TIME = 4.0
 
 static var instance: InterfaceLayer
 
+@export var _pickup_messages: Dictionary[Player.Items, String]
+
 var _dialog_lines: Array[String]
 var _has_dialog: bool = false
 
@@ -54,6 +56,7 @@ func set_value(item_type: Player.Items, value: int):
 			_apple_rect.set_value(value)
 
 	show_count(item_type)
+	append_dialog([_pickup_messages[item_type]])
 
 func show_count(item_type: Player.Items):
 	match item_type:

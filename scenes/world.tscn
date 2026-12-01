@@ -128,6 +128,7 @@ position = Vector2(24, -64)
 
 [node name="Saxophone" parent="RoomManager/Room3" unique_id=454420217 instance=ExtResource("7_7t5mc")]
 position = Vector2(-48, -56)
+_gives = Array[int]([1])
 
 [node name="Room4" type="CollisionShape2D" parent="RoomManager" unique_id=2111536172]
 position = Vector2(224, -64)
