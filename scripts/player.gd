@@ -1,13 +1,6 @@
 extends Entity
 class_name Player
 
-enum Items {BONE, SLIMY_BONE, APPLE, ROTTING_APPLE}
-
-@export var _items: Dictionary[Items, int] = {
-	Items.BONE: 0,
-	Items.APPLE: 0,
-}
-
 @onready var _sprite: CharacterSprite = $CharacterSprite
 
 static var instance: Player
@@ -32,16 +25,8 @@ func _process(_delta: float) -> void:
 	
 	super._process(_delta)
 
-func collect(item_type: Items):
-	if item_type == Items.SLIMY_BONE or item_type == Items.BONE:
-		_items[Items.BONE] += 1
-		InterfaceLayer.instance.set_value(item_type, _items[Items.BONE])
-	elif item_type == Items.APPLE or item_type == Items.ROTTING_APPLE:
-		_items[Items.APPLE] += 1
-		InterfaceLayer.instance.set_value(item_type, _items[Items.APPLE])
-
-func get_item_count(item_type: Items):
-	return _items[item_type]
+func collect(item_type: Inventory.Items):
+	Inventory.instance.increment_item(item_type, 1)
 
 func _on_ran_into(node: Node2D):
 	if node is Dialog:

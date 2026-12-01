@@ -19,7 +19,7 @@ func _process(_delta: float) -> void:
 	else:
 		for body in get_overlapping_bodies():
 			if body is Player:
-				body.collect(Player.Items.BONE)
+				body.collect(Inventory.Items.BONE)
 				_collected = true
 				
 				_pickup_sound.play()

@@ -17,14 +17,10 @@ func _process(delta: float) -> void:
 	if _current_display_time > 0:
 		_current_display_time -= delta
 		self.modulate.a = move_toward(self.modulate.a, 1, delta * _fade_speed)
-		# print("fade 1")
 	else:
 		self.modulate.a = move_toward(self.modulate.a, 0, delta * _fade_speed)
 
-		# print("fade 0")
-
 func display():
-	print("SHOWING")
 	self._current_display_time = _display_time
 
 func set_value(new_value: int):

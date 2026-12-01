@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://buk310u1o4k7q"]
+
+[ext_resource type="Script" uid="uid://dhac382lt0h44" path="res://scripts/inventory/inventory.gd" id="1_b0k5a"]
+[ext_resource type="Script" uid="uid://dpbhvl88jnbm1" path="res://scripts/inventory/inventory_item.gd" id="2_rt2j5"]
+
+[sub_resource type="Resource" id="Resource_rt2j5"]
+script = ExtResource("2_rt2j5")
+pickup_message = "[You found an old bone]"
+pickup_message_variants = Dictionary[int, String]({
+1: "[You found an old slimy bone]"
+})
+metadata/_custom_type_script = "uid://dpbhvl88jnbm1"
+
+[sub_resource type="Resource" id="Resource_gopvn"]
+script = ExtResource("2_rt2j5")
+pickup_message = "[You found an apple]"
+pickup_message_variants = Dictionary[int, String]({
+3: "[You found a gross rotting apple]"
+})
+metadata/_custom_type_script = "uid://dpbhvl88jnbm1"
+
+[node name="Inventory" type="Node" unique_id=1707278767]
+script = ExtResource("1_b0k5a")
+_inventory = Dictionary[int, ExtResource("2_rt2j5")]({
+0: SubResource("Resource_rt2j5"),
+2: SubResource("Resource_gopvn")
+})
+metadata/_custom_type_script = "uid://dhac382lt0h44"

@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://tpyifamb3kgh" path="res://componets/camera.tscn" id="11_q5onr"]
 [ext_resource type="PackedScene" uid="uid://bo02f7vjkpbal" path="res://characters/skull.tscn" id="14_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://mg6evg17mecn" path="res://gameObjects/lever.tscn" id="18_lakw3"]
+[ext_resource type="PackedScene" uid="uid://buk310u1o4k7q" path="res://componets/inventory.tscn" id="20_2lf6f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
 size = Vector2(128, 128)
@@ -156,10 +157,16 @@ position = Vector2(40, -56)
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("2_rwgxs")]
 position = Vector2(8, 80)
 
-[node name="InterfaceLayer" parent="." unique_id=649183167 instance=ExtResource("11_jhx03")]
+[node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("11_jhx03")]
+_item_rects = {
+0: NodePath("BoneRect"),
+2: NodePath("AppleRect")
+}
 
 [node name="PaletteLayer" parent="." unique_id=1225210779 instance=ExtResource("10_e3hyu")]
 
 [node name="Camera" parent="." unique_id=1505807633 node_paths=PackedStringArray("player") instance=ExtResource("11_q5onr")]
 position = Vector2(64, 64)
 player = NodePath("../Player")
+
+[node name="Inventory" parent="." unique_id=1707278767 instance=ExtResource("20_2lf6f")]

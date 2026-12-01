@@ -10,14 +10,12 @@ const APPLES_DISPLAY_TIME = 4.0
 
 static var instance: InterfaceLayer
 
-@export var _pickup_messages: Dictionary[Player.Items, String]
+@export var _item_rects: Dictionary[Inventory.Items, CountRect]
 
 var _dialog_lines: Array[String]
 var _has_dialog: bool = false
 
 @onready var _dialog_rect: NinePatchRect = $DialogRect
-@onready var _bone_rect: CountRect = $BoneRect
-@onready var _apple_rect: CountRect = $AppleRect
 @onready var _dialog_text: Label = $DialogRect/Text
 
 func _enter_tree() -> void:
@@ -48,22 +46,14 @@ func append_dialog(lines: Array[String]):
 func has_dialog():
 	return _has_dialog
 
-func set_value(item_type: Player.Items, value: int):
-	match item_type:
-		Player.Items.BONE:
-			_bone_rect.set_value(value)
-		Player.Items.APPLE:
-			_apple_rect.set_value(value)
+func set_value(item_type: Inventory.Items, pickup_message: String, value: int):
+	_item_rects[item_type].set_value(value)
 
 	show_count(item_type)
-	append_dialog([_pickup_messages[item_type]])
+	append_dialog([pickup_message])
 
-func show_count(item_type: Player.Items):
-	match item_type:
-		Player.Items.BONE:
-			_bone_rect.display()
-		Player.Items.APPLE:
-			_apple_rect.display()
+func show_count(item_type: Inventory.Items):
+	_item_rects[item_type].display()
 
 func _advance_dialog():
 	if _dialog_lines.size() > 0:

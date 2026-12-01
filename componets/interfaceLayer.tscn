@@ -5,14 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://bwv0376wkcg7t" path="res://componets/ui/count_rect.tscn" id="4_48bn2"]
 [ext_resource type="Script" uid="uid://debk2mn3w0vpo" path="res://componets/ui/count_rect.gd" id="5_4pyre"]
 
-[node name="InterfaceLayer" type="CanvasLayer" unique_id=649183167]
+[node name="InterfaceLayer" type="CanvasLayer" unique_id=649183167 node_paths=PackedStringArray("_item_rects")]
 script = ExtResource("1_fwfc1")
-_pickup_messages = Dictionary[int, String]({
-0: "[You found an old bone]",
-1: "[You found a slimy bone]",
-2: "[You found an apple]",
-3: "[You found a rotting apple]"
-})
+_item_rects = {
+0: NodePath("BoneRect"),
+2: NodePath("AppleRect")
+}
 
 [node name="DialogRect" type="NinePatchRect" parent="." unique_id=315459321]
 modulate = Color(1, 1, 1, 0)
