@@ -3,12 +3,12 @@ class_name Dialog
 
 const COOLDOWN_TIME = 1.2
 
-@export var _lines: Array[String]
-@export var _alt_lines: Array[String]
-@export var _alt_bone_requirement: int = INT32_MAX
+# _lines = Array[String](["I was tired of sleeping in that dirty hole.", "Wait a minute... something is wrong.", "Oh silly me, I lost all my bones while climbing out!", "Could you help find me find 5 bones?", "* Woof, bark baark *", "(Sure thing, I love finding bones!)"])
+# _alt_lines = Array[String](["Thank you dog! This should be enough bones.", "Just give me a moment..."])
+
+@export var _lines: Dictionary[Player.Items, ItemDialog]
 @export var _alt_loads_scene: PackedScene = null
-@export var _gives_bone: bool = false
-@export var _show_bones: bool = false
+@export var _gives: Array[Player.Items]
 
 var time_since_talking = 0
 
@@ -18,38 +18,44 @@ var time_since_talking = 0
 func _process(delta: float) -> void:
 	time_since_talking += delta
 
-func talk_towards(location: Vector2, bones: int):
+func talk_towards(location: Vector2):
 	if time_since_talking < COOLDOWN_TIME:
-		return false
+		return []
 	
 	_dialog_sound.play()
+
+	var bone_count = Player.instance.get_item_count(Player.Items.BONE)
+	var slimy_bone_count = Player.instance.get_item_count(Player.Items.SLIMY_BONE)
+	var apple_count = Player.instance.get_item_count(Player.Items.APPLE)
 	
-	if bones < _alt_bone_requirement:
-		InterfaceLayer.instance.append_dialog(_lines)
+	if bone_count + slimy_bone_count < _lines[Player.Items.BONE].threshold:
+		InterfaceLayer.instance.append_dialog(_lines[Player.Items.BONE].before_lines)
 	else:
-		InterfaceLayer.instance.append_dialog(_alt_lines)
+		InterfaceLayer.instance.append_dialog(_lines[Player.Items.BONE].after_lines)
+
+		if apple_count < _lines[Player.Items.APPLE].threshold:
+			InterfaceLayer.instance.append_dialog(_lines[Player.Items.APPLE].before_lines)
 		
-	InterfaceLayer.instance.done_dialog.connect(_after_dialog.bind(bones))
+	InterfaceLayer.instance.done_dialog.connect(_after_dialog)
 	
 	if location.x > global_position.x + 2:
 		_sprite.is_flipped = true
 	elif location.x < global_position.x - 2:
 		_sprite.is_flipped = false
 	
-	if _gives_bone:
-		_gives_bone = false
-		return true
-	else:
-		return false
+	return _gives
 
-func _after_dialog(bones: int):
+func _after_dialog():
 	time_since_talking = 0
+
+	var bone_count = Player.instance.get_item_count(Player.Items.BONE)
+	var slimy_bone_count = Player.instance.get_item_count(Player.Items.SLIMY_BONE)
 	
-	if bones >= _alt_bone_requirement and _alt_loads_scene != null:
+	if bone_count + slimy_bone_count >= _lines[Player.Items.BONE].threshold and _alt_loads_scene != null:
 		get_tree().change_scene_to_packed(_alt_loads_scene)
 		return
 	
-	if _show_bones:
-		InterfaceLayer.instance.show_bones()
+	for item in _gives:
+		InterfaceLayer.instance.show_count(item)
 	
 	InterfaceLayer.instance.done_dialog.disconnect(_after_dialog)

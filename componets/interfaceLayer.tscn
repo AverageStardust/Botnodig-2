@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://vrgui7m07ec8"]
 
 [ext_resource type="Script" uid="uid://d0iyt8pkd8pw5" path="res://scripts/interfaceLayer.gd" id="1_fwfc1"]
-[ext_resource type="Texture2D" uid="uid://cvuchssfmlvcc" path="res://art/slopBone.png" id="3_7ldeq"]
 [ext_resource type="Texture2D" uid="uid://csg6pny2ejice" path="res://art/slopInterfaceBox.png" id="3_48bn2"]
+[ext_resource type="PackedScene" uid="uid://bwv0376wkcg7t" path="res://componets/ui/count_rect.tscn" id="4_48bn2"]
+[ext_resource type="Script" uid="uid://debk2mn3w0vpo" path="res://componets/ui/count_rect.gd" id="5_4pyre"]
 
 [node name="InterfaceLayer" type="CanvasLayer" unique_id=649183167]
 script = ExtResource("1_fwfc1")
@@ -37,40 +38,8 @@ theme_override_font_sizes/font_size = 10
 autowrap_mode = 2
 text_overrun_behavior = 1
 
-[node name="BoneRect" type="NinePatchRect" parent="." unique_id=1052554228]
-modulate = Color(1, 1, 1, 0)
-offset_left = 12.0
-offset_top = 8.0
-offset_right = 412.0
-offset_bottom = 228.0
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("3_48bn2")
-patch_margin_left = 40
-patch_margin_top = 40
-patch_margin_right = 40
-patch_margin_bottom = 40
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
+[node name="AppleRect" parent="." unique_id=1128926734 instance=ExtResource("4_48bn2")]
+script = ExtResource("5_4pyre")
 
-[node name="Count" type="Label" parent="BoneRect" unique_id=1317568819]
-custom_minimum_size = Vector2(8, 12)
-layout_mode = 0
-offset_left = 40.0
-offset_top = 8.0
-offset_right = 48.0
-offset_bottom = 20.0
-scale = Vector2(20, 20)
-theme_override_colors/font_outline_color = Color(0.5, 0.5, 0.5, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 11
-text = "0"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="BoneRect" unique_id=511069540]
-layout_mode = 0
-offset_left = 200.0
-offset_top = 30.0
-offset_right = 360.0
-offset_bottom = 190.0
-texture = ExtResource("3_7ldeq")
+[node name="BoneRect" parent="." unique_id=1291174412 instance=ExtResource("4_48bn2")]
+script = ExtResource("5_4pyre")

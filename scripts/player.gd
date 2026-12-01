@@ -1,9 +1,32 @@
 extends Entity
 class_name Player
 
-var _bones: int = 0
+enum Items {BONE, SLIMY_BONE, APPLE}
+
+@export var _items: Dictionary[Items, Dictionary] = {
+	Items.BONE: {
+		"count": 0,
+		"pickup_dialog": "[You found an old bone]"
+	},
+	Items.SLIMY_BONE: {
+		"count": 0,
+		"pickup_dialog": "[You found a slimy bone]"
+	},
+	Items.APPLE: {
+		"count": 0,
+		"pickup_dialog": "[You found a rotting apple]"
+	}
+}
 
 @onready var _sprite: CharacterSprite = $CharacterSprite
+
+static var instance: Player
+
+func _enter_tree() -> void:
+	instance = self
+
+func _exit_tree() -> void:
+	instance = null
 
 func _process(_delta: float) -> void:	
 	if not InterfaceLayer.instance.has_dialog():
@@ -19,22 +42,23 @@ func _process(_delta: float) -> void:
 	
 	super._process(_delta)
 
-func collect_bone(slimy = false):
-	_bones += 1
-	InterfaceLayer.instance.set_bones(_bones)
-	
-	if not slimy:
-		InterfaceLayer.instance.append_dialog(["[You found an old bone]"])
-	else:
-		InterfaceLayer.instance.append_dialog(["[You found a slimy bone]"])
+func collect(item_type: Items):
+	_items[item_type]["count"] += 1
+	InterfaceLayer.instance.set_value(Player.Items.BONE, _items[item_type]["count"])
+	InterfaceLayer.instance.append_dialog([_items[item_type]["pickup_dialog"]])
+
+func get_item_count(item_type: Items):
+	return _items[item_type]["count"]
 
 func _on_ran_into(node: Node2D):
 	if node is Dialog:
-		var gives_bone = node.talk_towards(global_position, _bones)
+		var items = node.talk_towards(global_position)
 		
-		if gives_bone:
-			InterfaceLayer.instance.done_dialog.connect(_collect_bone_after_dialog)
+		if len(items) > 0:
+			InterfaceLayer.instance.done_dialog.connect(_collect_after_dialog.bind([items]))
 
-func _collect_bone_after_dialog():
-	collect_bone(true)
-	InterfaceLayer.instance.done_dialog.disconnect(_collect_bone_after_dialog)
+func _collect_after_dialog(items):
+	for item in items:
+		collect(item)
+	
+	InterfaceLayer.instance.done_dialog.disconnect(_collect_after_dialog)

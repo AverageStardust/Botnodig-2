@@ -6,17 +6,17 @@ signal done_dialog
 const FADE_SPEED = 3.5
 const TEXT_SPEED = 36.0
 const BONES_DISPLAY_TIME = 4.0
+const APPLES_DISPLAY_TIME = 4.0
 
 static var instance: InterfaceLayer
 
 var _dialog_lines: Array[String]
-var _bones_display_time: float = 0
 var _has_dialog: bool = false
 
 @onready var _dialog_rect: NinePatchRect = $DialogRect
-@onready var _bone_rect: NinePatchRect = $BoneRect
+@onready var _bone_rect: CountRect = $BoneRect
+@onready var _apple_rect: CountRect = $AppleRect
 @onready var _dialog_text: Label = $DialogRect/Text
-@onready var _bone_count: Label = $BoneRect/Count
 
 func _enter_tree() -> void:
 	instance = self
@@ -38,12 +38,6 @@ func _process(delta: float) -> void:
 				_dialog_text.visible_ratio = 1
 	else:
 		_dialog_rect.modulate.a = move_toward(_dialog_rect.modulate.a, 0, delta * FADE_SPEED)
-	
-	if _bones_display_time > 0:
-		_bones_display_time -= delta
-		_bone_rect.modulate.a = move_toward(_bone_rect.modulate.a, 1, delta * FADE_SPEED)
-	else:
-		_bone_rect.modulate.a = move_toward(_bone_rect.modulate.a, 0, delta * FADE_SPEED)
 
 func append_dialog(lines: Array[String]):
 	_dialog_lines.append_array(lines)
@@ -52,12 +46,21 @@ func append_dialog(lines: Array[String]):
 func has_dialog():
 	return _has_dialog
 
-func set_bones(bones: int):
-	_bone_count.text = str(bones)
-	show_bones()
+func set_value(item_type: Player.Items, value: int):
+	match item_type:
+		Player.Items.BONE:
+			_bone_rect.set_value(value)
+		Player.Items.APPLE:
+			_apple_rect.set_value(value)
 
-func show_bones():
-	_bones_display_time = BONES_DISPLAY_TIME
+	show_count(item_type)
+
+func show_count(item_type: Player.Items):
+	match item_type:
+		Player.Items.BONE:
+			_bone_rect.display()
+		Player.Items.APPLE:
+			_apple_rect.display()
 
 func _advance_dialog():
 	if _dialog_lines.size() > 0:
