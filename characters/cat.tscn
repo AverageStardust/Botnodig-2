@@ -2,16 +2,25 @@
 
 [ext_resource type="Script" uid="uid://drgng4ldk8h4f" path="res://scripts/dialog.gd" id="1_oqvr0"]
 [ext_resource type="Texture2D" uid="uid://csfktpjh2fwm8" path="res://art/slopCat.png" id="2_2vyfe"]
+[ext_resource type="Script" uid="uid://cb2vhyie406m0" path="res://scripts/itemDialog.gd" id="2_bhynm"]
 [ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="3_bhynm"]
 [ext_resource type="AudioStream" uid="uid://xlhdxhx0bdv6" path="res://sounds/jingles_PIZZI09.ogg" id="4_2vyfe"]
+
+[sub_resource type="Resource" id="Resource_j8p4p"]
+script = ExtResource("2_bhynm")
+before_lines = Array[String](["* Meow meow *", "(There was something hard and rough in my wet food.)", "* Meow meow, meoooww *", "(I wish my owner would buy Fancy Feast, not that off brand crap.)", "* Bark bark? *", "(So what was in your food?)", "* Meow, meooww *", "(I'm not sure, let me hack it up...)"])
+after_lines = Array[String](["e", ""])
+metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
 size = Vector2(8, 8)
 
 [node name="Cat" type="StaticBody2D" unique_id=1654457295]
 script = ExtResource("1_oqvr0")
-_lines = Array[String](["* Meow meow *", "(There was something hard and rough in my wet food.)", "* Meow meow, meoooww *", "(I wish my owner would buy Fancy Feast, not that off brand crap.)", "* Bark bark? *", "(So what was in your food?)", "* Meow, meooww *", "(I'm not sure, let me hack it up...)"])
-_gives_bone = true
+_lines = Dictionary[int, ExtResource("2_bhynm")]({
+0: SubResource("Resource_j8p4p")
+})
+_gives = Array[int]([1])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008272035]
 position = Vector2(4, 4)
