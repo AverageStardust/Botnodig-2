@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drgng4ldk8h4f" path="res://scripts/dialog.gd" id="1_igspw"]
 [ext_resource type="Script" uid="uid://cb2vhyie406m0" path="res://scripts/itemDialog.gd" id="2_8krko"]
+[ext_resource type="PackedScene" uid="uid://o0jico0gl15x" path="res://gameObjects/skeleton.tscn" id="3_8krko"]
 [ext_resource type="Texture2D" uid="uid://dulr0bo565jrw" path="res://art/slopSkull.png" id="3_ehn5s"]
 [ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="3_n32mm"]
 [ext_resource type="AudioStream" uid="uid://dywpadsseti16" path="res://sounds/jingles_STEEL09.ogg" id="4_ivaqv"]
@@ -11,6 +12,7 @@ script = ExtResource("2_8krko")
 before_lines = Array[String](["I was tired of sleeping in that dirty hole.", "Wait a minute... something is wrong.", "Oh silly me, I lost all my bones while climbing out!", "Could you help find me find 5 bones?", "* Woof, bark baark *", "(Sure thing, I love finding bones!)"])
 after_lines = Array[String](["Thank you dog! This should be enough bones.", "Just give me a moment..."])
 threshold = 6
+make_visible = Array[PackedScene]([ExtResource("3_8krko")])
 metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
 [sub_resource type="Resource" id="Resource_naqlr"]

@@ -21,8 +21,6 @@ func talk_towards(location: Vector2):
 	
 	_dialog_sound.play()
 
-	print(Inventory.instance.get_looking_for())
-
 	if !Inventory.instance.get_looking_for():
 		Inventory.instance.set_looking_for(Inventory.Items.BONE)
 
@@ -34,11 +32,6 @@ func talk_towards(location: Vector2):
 	else:
 		InterfaceLayer.instance.append_dialog(_lines[looking_for].after_lines)
 
-		var possible_next: Inventory.Items = _lines.keys()[_lines.keys().find(looking_for) + 1]
-
-		if possible_next:
-			Inventory.instance.set_looking_for(possible_next)
-		
 	InterfaceLayer.instance.done_dialog.connect(_after_dialog)
 	
 	if location.x > global_position.x + 2:
@@ -51,12 +44,21 @@ func talk_towards(location: Vector2):
 func _after_dialog():
 	time_since_talking = 0
 
-	var bone_count = Inventory.instance.get_item_count(Inventory.Items.BONE)
-	
-	if bone_count >= _lines[Inventory.Items.BONE].threshold and _alt_loads_scene != null:
-		var scene: PackedScene = load(_alt_loads_scene)
-		get_tree().change_scene_to_packed(scene)
-		return
+	var looking_for: Inventory.Items = Inventory.instance.get_looking_for()
+	var desired_item_count: int = Inventory.instance.get_item_count(looking_for)
+
+	if desired_item_count >= _lines[looking_for].threshold:
+		for scene in _lines[looking_for].make_visible:
+			self.get_parent().add_child(scene.instantiate())
+
+		# Convoluted way to derive what the next item is that the skeleton is asking for
+
+		var next_index: int = _lines.keys().find(looking_for) + 1
+
+		if next_index + 1 <= len(_lines):
+			var next: Inventory.Items = _lines.keys()[next_index]
+
+			Inventory.instance.set_looking_for(next)
 	
 	for item in _gives:
 		InterfaceLayer.instance.show_count(item)
