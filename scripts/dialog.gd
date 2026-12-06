@@ -4,7 +4,7 @@ class_name Dialog
 const COOLDOWN_TIME = 1.2
 
 @export var _lines: Dictionary[Inventory.Items, ItemDialog]
-@export var _alt_loads_scene: String # cursed but Godot explodes if we load an inherited PackedScene in the editor
+@export var _finishing_scene: PackedScene
 @export var _gives: Array[Inventory.Items]
 
 var time_since_talking = 0
@@ -27,7 +27,7 @@ func talk_towards(location: Vector2):
 	var looking_for: Inventory.Items = Inventory.instance.get_looking_for()
 	var desired_item_count: int = Inventory.instance.get_item_count(looking_for)
 
-	if desired_item_count < _lines[looking_for].threshold:
+	if desired_item_count < _lines[looking_for].threshold or len(_lines[looking_for].after_lines) == 0:
 		InterfaceLayer.instance.append_dialog(_lines[looking_for].before_lines)
 	else:
 		InterfaceLayer.instance.append_dialog(_lines[looking_for].after_lines)
@@ -48,8 +48,8 @@ func _after_dialog():
 	var desired_item_count: int = Inventory.instance.get_item_count(looking_for)
 
 	if desired_item_count >= _lines[looking_for].threshold:
-		for scene in _lines[looking_for].make_visible:
-			self.get_parent().add_child(scene.instantiate())
+		if _lines[looking_for].new_character_sprite:
+			_sprite.texture = _lines[looking_for].new_character_sprite
 
 		# Convoluted way to derive what the next item is that the skeleton is asking for
 
@@ -59,6 +59,9 @@ func _after_dialog():
 			var next: Inventory.Items = _lines.keys()[next_index]
 
 			Inventory.instance.set_looking_for(next)
+		elif _finishing_scene != null:
+			get_tree().change_scene_to_packed(_finishing_scene)
+			return
 	
 	for item in _gives:
 		InterfaceLayer.instance.show_count(item)

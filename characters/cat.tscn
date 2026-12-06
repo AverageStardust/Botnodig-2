@@ -9,7 +9,6 @@
 [sub_resource type="Resource" id="Resource_j8p4p"]
 script = ExtResource("2_bhynm")
 before_lines = Array[String](["* Meow meow *", "(There was something hard and rough in my wet food.)", "* Meow meow, meoooww *", "(I wish my owner would buy Fancy Feast, not that off brand crap.)", "* Bark bark? *", "(So what was in your food?)", "* Meow, meooww *", "(I'm not sure, let me hack it up...)"])
-after_lines = Array[String](["e", ""])
 metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]

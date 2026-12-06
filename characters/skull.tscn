@@ -2,22 +2,24 @@
 
 [ext_resource type="Script" uid="uid://drgng4ldk8h4f" path="res://scripts/dialog.gd" id="1_igspw"]
 [ext_resource type="Script" uid="uid://cb2vhyie406m0" path="res://scripts/itemDialog.gd" id="2_8krko"]
-[ext_resource type="PackedScene" uid="uid://o0jico0gl15x" path="res://gameObjects/skeleton.tscn" id="3_8krko"]
+[ext_resource type="Texture2D" uid="uid://dbjmo167xtgda" path="res://art/slopSkeleton.png" id="3_8krko"]
 [ext_resource type="Texture2D" uid="uid://dulr0bo565jrw" path="res://art/slopSkull.png" id="3_ehn5s"]
 [ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="3_n32mm"]
 [ext_resource type="AudioStream" uid="uid://dywpadsseti16" path="res://sounds/jingles_STEEL09.ogg" id="4_ivaqv"]
+[ext_resource type="PackedScene" uid="uid://cgq30vpcv8xau" path="res://scenes/end.tscn" id="4_naqlr"]
 
 [sub_resource type="Resource" id="Resource_8krko"]
 script = ExtResource("2_8krko")
 before_lines = Array[String](["I was tired of sleeping in that dirty hole.", "Wait a minute... something is wrong.", "Oh silly me, I lost all my bones while climbing out!", "Could you help find me find 5 bones?", "* Woof, bark baark *", "(Sure thing, I love finding bones!)"])
 after_lines = Array[String](["Thank you dog! This should be enough bones.", "Just give me a moment..."])
 threshold = 6
-make_visible = Array[PackedScene]([ExtResource("3_8krko")])
+new_character_sprite = ExtResource("3_8krko")
 metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
 [sub_resource type="Resource" id="Resource_naqlr"]
 script = ExtResource("2_8krko")
-before_lines = Array[String](["Aghhh!", "These worms won't leave me alone.", "My skull is not a home for worms!", "Can you help me find something to lure them away?", "* Woof woof! *"])
+before_lines = Array[String](["Aghhh!", "These worms won't leave me alone.", "My newly improved body is not a home for worms!", "Can you help me find something to lure them away?", "* Woof woof! *"])
+after_lines = Array[String](["Oh... that's not what I expected the apple to do.", "* Woof? *", "Thanks anyways, dog...", "I'll figure out this situation on my own.", "* Woof! *"])
 threshold = 1
 metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
@@ -30,11 +32,14 @@ _lines = Dictionary[int, ExtResource("2_8krko")]({
 0: SubResource("Resource_8krko"),
 2: SubResource("Resource_naqlr")
 })
+_finishing_scene = ExtResource("4_naqlr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008272035]
 position = Vector2(4, 4)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_ehn5s")
+centered = false
+offset = Vector2(-100, -100)
 hframes = 8
 script = ExtResource("3_n32mm")
 

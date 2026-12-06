@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://hh0i43gpxg8g" path="res://scripts/ground.gd" id="2_o5uye"]
 [ext_resource type="Script" uid="uid://dh43ejpbil6sl" path="res://scripts/room.gd" id="3_o0gjd"]
 [ext_resource type="PackedScene" uid="uid://c4il8sya7v8d5" path="res://characters/skeleton.tscn" id="4_3v48n"]
-[ext_resource type="PackedScene" uid="uid://cgq30vpcv8xau" path="res://scenes/end.tscn" id="5_75aq2"]
 [ext_resource type="Script" uid="uid://cb2vhyie406m0" path="res://scripts/itemDialog.gd" id="6_e6d8c"]
 [ext_resource type="PackedScene" uid="uid://dw5er56l2uwro" path="res://characters/player.tscn" id="13_gwg1l"]
 [ext_resource type="PackedScene" uid="uid://vrgui7m07ec8" path="res://componets/interfaceLayer.tscn" id="14_ccyyx"]
@@ -41,7 +40,6 @@ metadata/_custom_type_script = "uid://dh43ejpbil6sl"
 [node name="Skeleton" parent="RoomManager/Room1" unique_id=1654457295 instance=ExtResource("4_3v48n")]
 position = Vector2(24, 16)
 _lines = Dictionary[int, ExtResource("6_e6d8c")]({})
-_alt_loads_scene = ExtResource("5_75aq2")
 
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("13_gwg1l")]
 position = Vector2(64, 80)
