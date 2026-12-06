@@ -1,7 +1,7 @@
 extends Area2D
 class_name OrchardTree
 
-const SHAKE_SPEED = 32
+const SHAKE_SPEED = 32 # TODO: Shake the tree when it is interacted with
 
 var _collected = false
 

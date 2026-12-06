@@ -7,7 +7,7 @@ enum Items {
 	BONE = 0,
 	SLIMY_BONE = 1,
 	APPLE = 2,
-	ROTTING_APPLE = 3
+	ROTTING_APPLE = 3 # Maybe?
 }
 
 @export var _inventory: Dictionary[Items, InventoryItem]
@@ -20,22 +20,26 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	instance = null
 
+func _find_in_variants(item_type: Items):
+	for item_type_key in _inventory:
+		if item_type in _inventory[item_type_key].pickup_message_variants:
+			return _inventory[item_type_key]
+
 func _find_item(item_type: Items):
 	if item_type in _inventory:
 		return _inventory[item_type]
 	else:
-		for item_type_key in _inventory:
-			if item_type in _inventory[item_type_key].pickup_message_variants:
-				return _inventory[item_type_key]
+		return _find_in_variants(item_type)
 
+# find "actual" because this will map SLIMY_BONE -> BONE for example
 func _find_actual_item_type(item_type: Items):
 	if item_type in _inventory:
 		return item_type
 	else:
-		for item_type_key in _inventory:
-			if item_type in _inventory[item_type_key].pickup_message_variants:
-				return item_type_key
+		return _find_in_variants(item_type)
 
+# ok so generally we want to consider BONE and SLIMY_BONE as the same item
+# so what this is doing is check if SLIMY_BONE is a variant of BONE and increment only BONE
 func increment_item(item_type: Items, increment: int):
 	var found_item: InventoryItem = _find_item(item_type)
 	found_item.count += increment
