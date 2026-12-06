@@ -9,14 +9,16 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Text" type="Label" parent="." unique_id=206621686]
-custom_minimum_size = Vector2(56, 9)
+custom_minimum_size = Vector2(56, 13)
 layout_mode = 0
 offset_left = 36.0
-offset_top = 60.0
+offset_top = 58.0
 offset_right = 92.0
-offset_bottom = 69.0
+offset_bottom = 71.0
+theme_override_colors/font_outline_color = Color(0.5, 0.5, 0.5, 1)
 theme_override_constants/line_spacing = 3
-theme_override_font_sizes/font_size = 9
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 12
 text = "The End"
 horizontal_alignment = 1
 autowrap_mode = 2

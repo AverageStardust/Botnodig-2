@@ -1,27 +1,27 @@
 [gd_scene format=3 uid="uid://c3hc062sy70fn"]
 
 [ext_resource type="Script" uid="uid://dnppibi2iarwe" path="res://scripts/tree.gd" id="1_2x7hr"]
-[ext_resource type="Texture2D" uid="uid://cvuchssfmlvcc" path="res://art/slopBone.png" id="2_ngycf"]
+[ext_resource type="Texture2D" uid="uid://padc0yrxd2e8" path="res://art/tree1.png" id="2_ngycf"]
 [ext_resource type="AudioStream" uid="uid://bgtt0346dkin2" path="res://sounds/jingles_SAX00.ogg" id="3_bct0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rcmqo"]
-size = Vector2(24, 32)
+size = Vector2(16, 24)
 
-[node name="OrchardTree" type="Area2D" unique_id=748330387]
+[node name="AppleTree" type="Area2D" unique_id=748330387]
 script = ExtResource("1_2x7hr")
+_has_apple = true
 metadata/_custom_type_script = "uid://dnppibi2iarwe"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472075802]
-position = Vector2(12, 16)
+position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_rcmqo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=952615920]
 z_index = -1
-position = Vector2(11.999998, 15.999999)
-scale = Vector2(0.14999998, 0.19999997)
+position = Vector2(0, -12)
 texture = ExtResource("2_ngycf")
+hframes = 2
 
 [node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=1513301878]
-position = Vector2(8, 4)
 stream = ExtResource("3_bct0m")
 volume_db = 2.0
