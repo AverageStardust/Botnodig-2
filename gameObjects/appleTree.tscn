@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bgtt0346dkin2" path="res://sounds/jingles_SAX00.ogg" id="3_bct0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rcmqo"]
-size = Vector2(16, 24)
+size = Vector2(12, 20)
 
 [node name="AppleTree" type="Area2D" unique_id=748330387]
 script = ExtResource("1_2x7hr")
@@ -13,12 +13,11 @@ _has_apple = true
 metadata/_custom_type_script = "uid://dnppibi2iarwe"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472075802]
-position = Vector2(0, -12)
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_rcmqo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=952615920]
-z_index = -1
-position = Vector2(0, -12)
+position = Vector2(0, -8)
 texture = ExtResource("2_ngycf")
 hframes = 2
 

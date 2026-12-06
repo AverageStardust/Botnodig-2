@@ -3,18 +3,17 @@
 [ext_resource type="Script" uid="uid://dnppibi2iarwe" path="res://scripts/tree.gd" id="1_t8jxx"]
 [ext_resource type="Texture2D" uid="uid://bh5rf02vcuikr" path="res://art/tree2.png" id="2_n0hct"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcmqo"]
-size = Vector2(16, 24)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n0hct"]
+size = Vector2(12, 20)
 
 [node name="Tree2" type="Area2D" unique_id=748330387]
 script = ExtResource("1_t8jxx")
 metadata/_custom_type_script = "uid://dnppibi2iarwe"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472075802]
-position = Vector2(0, -12)
-shape = SubResource("RectangleShape2D_rcmqo")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1795385985]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_n0hct")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=952615920]
-z_index = -1
-position = Vector2(0, -12)
+position = Vector2(0, -8)
 texture = ExtResource("2_n0hct")

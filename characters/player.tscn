@@ -36,6 +36,7 @@ stream_2/stream = ExtResource("7_eho78")
 stream_3/stream = ExtResource("11_eho78")
 
 [node name="Player" type="CharacterBody2D" unique_id=1202694334 node_paths=PackedStringArray("move_sound", "slip_sound")]
+y_sort_enabled = true
 script = ExtResource("1_snumf")
 move_sound = NodePath("MoveSound")
 slip_sound = NodePath("SlipSound")

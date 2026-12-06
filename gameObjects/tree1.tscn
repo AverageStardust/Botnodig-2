@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dievnyxd60mb4"]
+
+[ext_resource type="Script" uid="uid://dnppibi2iarwe" path="res://scripts/tree.gd" id="1_4dx31"]
+[ext_resource type="Texture2D" uid="uid://padc0yrxd2e8" path="res://art/tree1.png" id="2_4dx31"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n0hct"]
+size = Vector2(12, 20)
+
+[node name="Tree2" type="Area2D" unique_id=748330387]
+script = ExtResource("1_4dx31")
+metadata/_custom_type_script = "uid://dnppibi2iarwe"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1795385985]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_n0hct")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=952615920]
+position = Vector2(0, -8)
+texture = ExtResource("2_4dx31")
+hframes = 2
+frame = 1
