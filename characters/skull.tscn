@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://drgng4ldk8h4f" path="res://scripts/dialog.gd" id="1_igspw"]
 [ext_resource type="Script" uid="uid://cb2vhyie406m0" path="res://scripts/itemDialog.gd" id="2_8krko"]
-[ext_resource type="PackedScene" uid="uid://b6an8fn5cvkyt" path="res://scenes/ending.tscn" id="2_ehn5s"]
 [ext_resource type="Texture2D" uid="uid://dulr0bo565jrw" path="res://art/slopSkull.png" id="3_ehn5s"]
 [ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="3_n32mm"]
 [ext_resource type="AudioStream" uid="uid://dywpadsseti16" path="res://sounds/jingles_STEEL09.ogg" id="4_ivaqv"]
@@ -29,7 +28,6 @@ _lines = Dictionary[int, ExtResource("2_8krko")]({
 0: SubResource("Resource_8krko"),
 2: SubResource("Resource_naqlr")
 })
-_alt_loads_scene = ExtResource("2_ehn5s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008272035]
 position = Vector2(4, 4)

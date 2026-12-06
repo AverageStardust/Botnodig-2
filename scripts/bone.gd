@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 		
 		if _sprite.modulate.a <= 0:
 			queue_free()
-	else:
+	elif monitoring:
 		for body in get_overlapping_bodies():
 			if body is Player:
 				body.collect(Inventory.Items.BONE)

@@ -12,6 +12,8 @@ enum Items {
 
 @export var _inventory: Dictionary[Items, InventoryItem]
 
+var _looking_for: Items
+
 func _enter_tree() -> void:
 	instance = self
 
@@ -51,3 +53,9 @@ func increment_item(item_type: Items, increment: int):
 
 func get_item_count(item: Items):
 	return _find_item(item).count
+
+func set_looking_for(item: Items):
+	_looking_for = item
+
+func get_looking_for() -> Items:
+	return _looking_for

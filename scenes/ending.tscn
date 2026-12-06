@@ -46,7 +46,11 @@ _alt_loads_scene = ExtResource("5_75aq2")
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("13_gwg1l")]
 position = Vector2(64, 80)
 
-[node name="InterfaceLayer" parent="." unique_id=649183167 instance=ExtResource("14_ccyyx")]
+[node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("14_ccyyx")]
+_item_rects = {
+0: NodePath("BoneRect"),
+2: NodePath("AppleRect")
+}
 
 [node name="PaletteLayer" parent="." unique_id=1225210779 instance=ExtResource("15_ajx8q")]
 

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://gysmg0fx27n"]
+
+[ext_resource type="Script" uid="uid://yj3lns75etob" path="res://scripts/xorGate.gd" id="1_ukky2"]
+
+[node name="XorGate" type="Node" unique_id=290696235]
+script = ExtResource("1_ukky2")
+metadata/_custom_type_script = "uid://yj3lns75etob"

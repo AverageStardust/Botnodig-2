@@ -3,11 +3,8 @@ class_name Dialog
 
 const COOLDOWN_TIME = 1.2
 
-# _lines = Array[String](["I was tired of sleeping in that dirty hole.", "Wait a minute... something is wrong.", "Oh silly me, I lost all my bones while climbing out!", "Could you help find me find 5 bones?", "* Woof, bark baark *", "(Sure thing, I love finding bones!)"])
-# _alt_lines = Array[String](["Thank you dog! This should be enough bones.", "Just give me a moment..."])
-
 @export var _lines: Dictionary[Inventory.Items, ItemDialog]
-@export var _alt_loads_scene: PackedScene = null
+@export var _alt_loads_scene: String # cursed but Godot explodes if we load an inherited PackedScene in the editor
 @export var _gives: Array[Inventory.Items]
 
 var time_since_talking = 0
@@ -24,16 +21,23 @@ func talk_towards(location: Vector2):
 	
 	_dialog_sound.play()
 
-	var bone_count = Inventory.instance.get_item_count(Inventory.Items.BONE)
-	var apple_count = Inventory.instance.get_item_count(Inventory.Items.APPLE)
-	
-	if bone_count < _lines[Inventory.Items.BONE].threshold:
-		InterfaceLayer.instance.append_dialog(_lines[Inventory.Items.BONE].before_lines)
-	else:
-		InterfaceLayer.instance.append_dialog(_lines[Inventory.Items.BONE].after_lines)
+	print(Inventory.instance.get_looking_for())
 
-		if apple_count < _lines[Inventory.Items.APPLE].threshold:
-			InterfaceLayer.instance.append_dialog(_lines[Inventory.Items.APPLE].before_lines)
+	if !Inventory.instance.get_looking_for():
+		Inventory.instance.set_looking_for(Inventory.Items.BONE)
+
+	var looking_for: Inventory.Items = Inventory.instance.get_looking_for()
+	var desired_item_count: int = Inventory.instance.get_item_count(looking_for)
+
+	if desired_item_count < _lines[looking_for].threshold:
+		InterfaceLayer.instance.append_dialog(_lines[looking_for].before_lines)
+	else:
+		InterfaceLayer.instance.append_dialog(_lines[looking_for].after_lines)
+
+		var possible_next: Inventory.Items = _lines.keys()[_lines.keys().find(looking_for) + 1]
+
+		if possible_next:
+			Inventory.instance.set_looking_for(possible_next)
 		
 	InterfaceLayer.instance.done_dialog.connect(_after_dialog)
 	
@@ -50,7 +54,8 @@ func _after_dialog():
 	var bone_count = Inventory.instance.get_item_count(Inventory.Items.BONE)
 	
 	if bone_count >= _lines[Inventory.Items.BONE].threshold and _alt_loads_scene != null:
-		get_tree().change_scene_to_packed(_alt_loads_scene)
+		var scene: PackedScene = load(_alt_loads_scene)
+		get_tree().change_scene_to_packed(scene)
 		return
 	
 	for item in _gives:
