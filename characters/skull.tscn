@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://cb2vhyie406m0"
 
 [sub_resource type="Resource" id="Resource_naqlr"]
 script = ExtResource("2_8krko")
-before_lines = Array[String](["Aghhh!", "These worms won't leave me alone.", "My newly improved body is not a home for worms!", "Can you help me find something to lure them away?", "* Woof woof! *"])
+before_lines = Array[String](["Aghhh!", "These worms won't leave me alone.", "My newly improved body is not a home for worms!", "Can you help me find something to lure them away?", "* Woof woof! *", "Thank you! If you head west from here, you may find something.", "* Wooooof!! *"])
 after_lines = Array[String](["Oh... that's not what I expected the apple to do.", "* Woof? *", "Thanks anyways, dog...", "I'll figure out this situation on my own.", "* Woof! *"])
 threshold = 1
 metadata/_custom_type_script = "uid://cb2vhyie406m0"

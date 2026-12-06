@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 	super._process(_delta)
 
 func collect(item_type: Inventory.Items):
-	Inventory.instance.increment_item(item_type, 6)
+	Inventory.instance.increment_item(item_type, 1)
 
 func _on_ran_into(node: Node2D):
 	if node is Dialog:
