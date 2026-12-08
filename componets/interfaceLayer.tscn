@@ -10,7 +10,7 @@
 script = ExtResource("1_fwfc1")
 _item_rects = {
 0: NodePath("BoneRect"),
-2: NodePath("AppleRect")
+1: NodePath("AppleRect")
 }
 
 [node name="DialogRect" type="NinePatchRect" parent="." unique_id=315459321]

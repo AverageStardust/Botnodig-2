@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_ehn5s"]
 script = ExtResource("2_hgevs")
-lines = Array[String](["*Toot toooot*", "(This werid little star ran by and pixelated all my children.)", "* Snort toot tooot *", "(I don't mind, they are easier to keep track of like this.)", "* Bark arf? *", "(What kind of star?)", "* Snort toot snort... snoort hooonk*", "(I'm not sure, it was wispering to itself. It said something like...", "\"Claude recreate these elephants as pixel art.\")", "*Toot toooot*", "(I don't remeber exactly, you know how it is with an elephant memory) #done", "*Toot toot*", "(Did you see where Jumbo Jr. went?)"])
+lines = Array[String](["*Toot toooot*", "(This werid little star ran by and pixelated all my children.)", "* Snort toot tooot *", "(I don't mind, they are easier to keep track of like this.)", "* Bark arf? *", "(What kind of star?)", "* Snort toot snort... snoort hooonk*", "(I'm not sure, it was wispering to itself. It said something like...", "\"Claude recreate these elephants as pixel art.\")", "*Toot toooot*", "(I don't remeber exactly, you know how it is with an elephant memory) #done", "*Toot toot*", "(Did you see where Jumbo Jr. went?) #done #goto 11"])
 metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
