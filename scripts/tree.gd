@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 	if not _had_player_overlapping and overlapping_player != null:
 		_rotation_speed = SHAKE_SPEED
 		if _has_apple:
-			overlapping_player.collect(Inventory.Items.APPLE)
+			Inventory.increment_item(Inventory.Item.APPLE, 1)
 			_sprite.frame = 1
 			_has_apple = false
 			_pickup_sound.play()

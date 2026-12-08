@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://4oapmks6v5ny" path="res://gameObjects/tree2.tscn" id="18_ctatt"]
 [ext_resource type="PackedScene" uid="uid://mg6evg17mecn" path="res://gameObjects/lever.tscn" id="18_lakw3"]
 [ext_resource type="PackedScene" uid="uid://ctr0qau6tb30s" path="res://gameObjects/tree3.tscn" id="19_xgqkh"]
-[ext_resource type="PackedScene" uid="uid://y47b42e86o6v" path="res://gameObjects/babyElephant.tscn" id="21_munwf"]
+[ext_resource type="PackedScene" uid="uid://y47b42e86o6v" path="res://characters/babyElephant.tscn" id="21_munwf"]
 [ext_resource type="PackedScene" uid="uid://d18w3l4tkn162" path="res://characters/elephant.tscn" id="22_ts3gi"]
 [ext_resource type="PackedScene" uid="uid://dievnyxd60mb4" path="res://gameObjects/tree1.tscn" id="25_xgqkh"]
 
@@ -228,7 +228,7 @@ spriteColor = Color(1, 0.91, 0.73, 1)
 metadata/_custom_type_script = "uid://dh43ejpbil6sl"
 
 [node name="AppleTree" parent="RoomManager/Orchard" unique_id=748330387 instance=ExtResource("17_ctatt")]
-position = Vector2(-76, 48)
+position = Vector2(-28, 0)
 
 [node name="Tree2" parent="RoomManager/Orchard" unique_id=1711556528 instance=ExtResource("18_ctatt")]
 position = Vector2(20, 48)
@@ -284,9 +284,6 @@ position = Vector2(48, -48)
 [node name="BabyElephant11" parent="RoomManager/ElephantRoom" unique_id=1774092791 instance=ExtResource("21_munwf")]
 position = Vector2(24, -24)
 
-[node name="Elephant" parent="RoomManager/ElephantRoom" unique_id=2012211445 instance=ExtResource("22_ts3gi")]
-position = Vector2(32, 16)
-
 [node name="BabyElephant12" parent="RoomManager/ElephantRoom" unique_id=1843976439 instance=ExtResource("21_munwf")]
 position = Vector2(-32, 48)
 
@@ -295,6 +292,21 @@ position = Vector2(-56, 0)
 
 [node name="BabyElephant14" parent="RoomManager/ElephantRoom" unique_id=129847014 instance=ExtResource("21_munwf")]
 position = Vector2(16, 40)
+
+[node name="BabyElephant15" parent="RoomManager/ElephantRoom" unique_id=875218139 instance=ExtResource("21_munwf")]
+position = Vector2(48, 48)
+
+[node name="BabyElephant16" parent="RoomManager/ElephantRoom" unique_id=515186323 instance=ExtResource("21_munwf")]
+position = Vector2(-8, 32)
+
+[node name="BabyElephant17" parent="RoomManager/ElephantRoom" unique_id=88128250 instance=ExtResource("21_munwf")]
+position = Vector2(-56, 48)
+
+[node name="BabyElephant18" parent="RoomManager/ElephantRoom" unique_id=938813464 instance=ExtResource("21_munwf")]
+position = Vector2(-8, -48)
+
+[node name="Elephant" parent="RoomManager/ElephantRoom" unique_id=2012211445 instance=ExtResource("22_ts3gi")]
+position = Vector2(32, 16)
 
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("2_rwgxs")]
 position = Vector2(8, 80)
@@ -312,4 +324,4 @@ position = Vector2(64, 64)
 player = NodePath("../Player")
 
 [node name="Tree2" parent="." unique_id=368518138 instance=ExtResource("25_xgqkh")]
-position = Vector2(-184, 80)
+position = Vector2(-232, 96)
