@@ -314,6 +314,7 @@ position = Vector2(8, 80)
 [node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("11_jhx03")]
 _item_rects = {
 0: NodePath("BoneRect"),
+1: NodePath("AppleRect"),
 2: NodePath("AppleRect")
 }
 

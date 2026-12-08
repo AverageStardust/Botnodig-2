@@ -5,6 +5,7 @@ const SHAKE_SPEED = 2.5
 const SHAKE_SLOWDOWN_RATE = 0.04
 
 @export var _has_apple: bool
+@export var _dialog: Dialog
 
 var _rotation_speed = 0
 var _had_player_overlapping = false
@@ -25,7 +26,7 @@ func _process(delta: float) -> void:
 	if not _had_player_overlapping and overlapping_player != null:
 		_rotation_speed = SHAKE_SPEED
 		if _has_apple:
-			Inventory.increment_item(Inventory.Item.APPLE, 1)
+			Singleton.interface_set_dialog(_dialog)
 			_sprite.frame = 1
 			_has_apple = false
 			_pickup_sound.play()
