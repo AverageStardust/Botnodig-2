@@ -13,4 +13,4 @@ func reset():
 	_future_grid_position = _original_position
 
 func lock():
-	_moveable = false
+	is_moveable = false

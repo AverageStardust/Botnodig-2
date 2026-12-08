@@ -4,6 +4,8 @@ class_name Bone
 const FLOAT_SPEED = 32
 const FADE_SPEED = 1.25
 
+@export var _dialog: Dialog
+
 var _collected = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -19,7 +21,6 @@ func _process(_delta: float) -> void:
 	elif monitoring:
 		for body in get_overlapping_bodies():
 			if body is Player:
-				body.collect(Inventory.Items.BONE)
+				Singleton.interface_set_dialog(_dialog)
 				_collected = true
-				
 				_pickup_sound.play()

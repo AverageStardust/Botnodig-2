@@ -2,13 +2,20 @@
 
 [ext_resource type="Script" uid="uid://6jr3q5n2nb5l" path="res://scripts/bone.gd" id="1_txreb"]
 [ext_resource type="Texture2D" uid="uid://cvuchssfmlvcc" path="res://art/slopBone.png" id="2_5aqyr"]
+[ext_resource type="Script" uid="uid://cuuml6yxqusvm" path="res://scripts/dialog.gd" id="2_rm5yi"]
 [ext_resource type="AudioStream" uid="uid://bgtt0346dkin2" path="res://sounds/jingles_SAX00.ogg" id="3_5aqyr"]
+
+[sub_resource type="Resource" id="Resource_xgqkh"]
+script = ExtResource("2_rm5yi")
+lines = Array[String](["[You collected a bone] #give 1 BONE"])
+metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
 size = Vector2(4, 4)
 
 [node name="Bone" type="Area2D" unique_id=2069666873]
 script = ExtResource("1_txreb")
+_dialog = SubResource("Resource_xgqkh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=319690498]
 position = Vector2(4, 4)

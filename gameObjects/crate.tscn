@@ -38,6 +38,7 @@ stream_3/stream = ExtResource("10_5nrxv")
 script = ExtResource("1_rb2yb")
 move_sound = NodePath("MoveSound")
 slip_sound = NodePath("SlipSound")
+can_leave_room = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=163173072]
 position = Vector2(4, 4)

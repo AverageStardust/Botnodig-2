@@ -9,6 +9,8 @@ const ACCELERATION = 12.0
 
 @export var move_sound: AudioStreamPlayer2D
 @export var slip_sound: AudioStreamPlayer2D
+@export var is_moveable: bool = true
+@export var can_leave_room: bool = true
 
 var _grid_position: Vector2
 var _future_grid_position: Vector2
@@ -16,7 +18,6 @@ var _slip_direction: Vector2
 var _is_moving_horizontal: bool = false
 var _is_moving_vertical: bool = false
 var _speed: float = 0
-var _moveable: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,21 +37,20 @@ func _process(delta: float) -> void:
 		
 	global_position = global_position.move_toward(_future_grid_position, delta * _speed)
 	
-	if Ground.instance != null:
-		if global_position.x == _future_grid_position.x:
-			_grid_position.x = _future_grid_position.x
-			_is_moving_horizontal = false
-			if (_slip_direction.x != 0 && not Ground.instance.is_slipery(_grid_position)):
-				_slip_direction = Vector2.ZERO
-		
-		if global_position.y == _future_grid_position.y:
-			_grid_position.y = _future_grid_position.y
-			_is_moving_vertical = false
-			if (_slip_direction.y != 0 && not Ground.instance.is_slipery(_grid_position)):
-				_slip_direction = Vector2.ZERO
+	if global_position.x == _future_grid_position.x:
+		_grid_position.x = _future_grid_position.x
+		_is_moving_horizontal = false
+		if (_slip_direction.x != 0 && not Singleton.ground_is_slipery(_grid_position)):
+			_slip_direction = Vector2.ZERO
+	
+	if global_position.y == _future_grid_position.y:
+		_grid_position.y = _future_grid_position.y
+		_is_moving_vertical = false
+		if (_slip_direction.y != 0 && not Singleton.ground_is_slipery(_grid_position)):
+			_slip_direction = Vector2.ZERO
 
 func move(direction: Vector2) -> bool:
-	if not _moveable or _slip_direction != Vector2.ZERO:
+	if not is_moveable or _slip_direction != Vector2.ZERO:
 		return false
 	
 	var success = false
@@ -75,6 +75,12 @@ func move(direction: Vector2) -> bool:
 	return success
 
 func _move_if_allowed(offset: Vector2) -> bool:
+	if not can_leave_room:
+		var current_room = Singleton.rooms_get_at(get_target_grid_position())
+		var next_room = Singleton.rooms_get_at(get_target_grid_position() + offset)
+		if current_room != next_room:
+			return false
+	
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsPointQueryParameters2D.new()
 	
@@ -110,8 +116,7 @@ func _move_if_allowed(offset: Vector2) -> bool:
 	
 	_future_grid_position += offset
 	
-	if (_slip_direction == Vector2.ZERO and Ground.instance != null and 
-		Ground.instance.is_slipery(_future_grid_position)):
+	if (_slip_direction == Vector2.ZERO and Singleton.ground_is_slipery(_future_grid_position)):
 		_slip_direction = offset
 	
 	if _slip_direction != Vector2.ZERO and slip_sound != null:

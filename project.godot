@@ -15,6 +15,11 @@ run/main_scene="uid://bx267mq1hlcq4"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Singleton="*uid://dcpy3fqchl5d8"
+Inventory="*uid://dhac382lt0h44"
+
 [display]
 
 window/size/viewport_width=128
