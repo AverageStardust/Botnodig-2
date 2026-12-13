@@ -11,6 +11,7 @@ const ACCELERATION = 12.0
 @export var slip_sound: AudioStreamPlayer2D
 @export var is_moveable: bool = true
 @export var can_leave_room: bool = true
+@export var ignore_others: bool = false
 
 var _grid_position: Vector2
 var _future_grid_position: Vector2
@@ -88,12 +89,12 @@ func _move_if_allowed(offset: Vector2) -> bool:
 	if _future_grid_position != _grid_position:
 		# Don't move if there is anything in the way.
 		query.position = get_current_grid_position() + offset
-		if space_state.intersect_point(query, 1).size() > 0:
+		if _has_blocking_bodies(space_state, query):
 			return false
 		
 		# Don't move if there will be anything in the way.
 		query.position = get_target_grid_position() + offset
-		if space_state.intersect_point(query, 1).size() > 0:
+		if _has_blocking_bodies(space_state, query):
 			return false
 	else:
 		query.position = get_current_grid_position() + offset
@@ -102,7 +103,7 @@ func _move_if_allowed(offset: Vector2) -> bool:
 		# Don't move if there are multible entities, or any non-entities in the way.
 		if blocking_bodies.size() > 1:
 			return false
-		elif blocking_bodies.size() == 1:
+		elif blocking_bodies.size() == 1 and not ignore_others:
 			var body = blocking_bodies[0].collider
 			if body is Entity:
 				# Try to push one entity if present.
@@ -125,6 +126,15 @@ func _move_if_allowed(offset: Vector2) -> bool:
 		move_sound.play()
 	
 	return true
+
+func _has_blocking_bodies(space_state, query):
+	var blocking_bodies = space_state.intersect_point(query)
+	if blocking_bodies.size() > 0:
+		var body = blocking_bodies[0].collider
+		if ignore_others and body is Entity:
+			return false
+		else:
+			return true
 
 func get_current_grid_position():
 	return _grid_position + Vector2(GRID_SIZE, GRID_SIZE) / 2 
