@@ -2,7 +2,8 @@ extends Node
 
 enum Item {
 	BONE,
-	APPLE
+	APPLE,
+	CLAUDE_KEY
 }
 
 var _inventory: Array[int]

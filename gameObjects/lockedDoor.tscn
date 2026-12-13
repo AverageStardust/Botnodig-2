@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://eey4xldxq510"]
+
+[ext_resource type="Script" uid="uid://cb6apugia4hsv" path="res://scripts/lockedDoor.gd" id="1_tjk3x"]
+[ext_resource type="Texture2D" uid="uid://w7mxl2v34hp8" path="res://art/slopDoor.png" id="2_2x3t3"]
+[ext_resource type="AudioStream" uid="uid://comy0uuy6yhrm" path="res://sounds/doorOpen_1.ogg" id="3_3lq7t"]
+[ext_resource type="AudioStream" uid="uid://kli77sbrawd7" path="res://sounds/doorClose_1.ogg" id="4_qbnns"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hp0ri"]
+size = Vector2(8, 8)
+
+[node name="Door" type="StaticBody2D" unique_id=1101064124]
+script = ExtResource("1_tjk3x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1986659395]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_hp0ri")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=427034365]
+position = Vector2(4, 4)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_2x3t3")
+hframes = 4
+
+[node name="OpenSound" type="AudioStreamPlayer2D" parent="." unique_id=473286078]
+position = Vector2(8, 4)
+stream = ExtResource("3_3lq7t")
+volume_db = 3.0
+
+[node name="CloseSound" type="AudioStreamPlayer2D" parent="." unique_id=1397333765]
+position = Vector2(8, 4)
+stream = ExtResource("4_qbnns")
+volume_db = 1.0

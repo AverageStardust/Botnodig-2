@@ -3,6 +3,11 @@ class_name Player
 
 @onready var _sprite: CharacterSprite = $CharacterSprite
 
+func _ready() -> void:
+	await get_tree().create_timer(1.0).timeout
+	
+	Inventory.increment_item(Inventory.Item.CLAUDE_KEY, 1)
+
 func _process(_delta: float) -> void:	
 	if not Singleton.interface_has_dialog():
 		# We need seperate dead zones in the x and y axies.
@@ -20,3 +25,5 @@ func _process(_delta: float) -> void:
 func _on_ran_into(node: Node2D):
 	if node is NPC:
 		node.talk_towards(global_position)
+	elif node is LockedDoor:
+		node._on_input(true)

@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://y47b42e86o6v" path="res://characters/babyElephant.tscn" id="21_munwf"]
 [ext_resource type="PackedScene" uid="uid://d18w3l4tkn162" path="res://characters/elephant.tscn" id="22_ts3gi"]
 [ext_resource type="PackedScene" uid="uid://or31hxi16n0" path="res://characters/claude.tscn" id="23_0nbtd"]
+[ext_resource type="PackedScene" uid="uid://eey4xldxq510" path="res://gameObjects/lockedDoor.tscn" id="23_37qwj"]
 [ext_resource type="PackedScene" uid="uid://dievnyxd60mb4" path="res://gameObjects/tree1.tscn" id="25_xgqkh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
@@ -45,13 +46,13 @@ size = Vector2(128, 128)
 size = Vector2(72, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_munwf"]
-size = Vector2(184, 128)
+size = Vector2(184, 136)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nopnj"]
 size = Vector2(128, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ts3gi"]
-size = Vector2(184, 128)
+size = Vector2(184, 120)
 
 [node name="World" type="Node2D" unique_id=1426697581]
 y_sort_enabled = true
@@ -223,13 +224,17 @@ input = NodePath("../AndGate")
 
 [node name="Orchard" type="CollisionShape2D" parent="RoomManager" unique_id=1360951422]
 y_sort_enabled = true
-position = Vector2(-164, 48)
+position = Vector2(-164, 44)
 shape = SubResource("RectangleShape2D_munwf")
 script = ExtResource("4_k0juu")
 backgroundColor = Color(0.13, 0, 0, 1)
 tileColor = Color(0.35, 0.28816667, 0.16450001, 1)
 spriteColor = Color(1, 0.91, 0.73, 1)
 metadata/_custom_type_script = "uid://dh43ejpbil6sl"
+
+[node name="Door" parent="RoomManager/Orchard" unique_id=1260045353 instance=ExtResource("23_37qwj")]
+position = Vector2(-4, -68)
+key = 2
 
 [node name="AppleTree" parent="RoomManager/Orchard" unique_id=748330387 instance=ExtResource("17_ctatt")]
 position = Vector2(-28, 0)
@@ -313,7 +318,7 @@ position = Vector2(-8, -48)
 position = Vector2(32, 16)
 
 [node name="ClaudeFight" type="CollisionShape2D" parent="RoomManager" unique_id=1036723900]
-position = Vector2(-164, -80)
+position = Vector2(-164, -84)
 shape = SubResource("RectangleShape2D_ts3gi")
 script = ExtResource("4_k0juu")
 backgroundColor = Color(0.13333334, 0.09411765, 0, 1)
@@ -330,7 +335,7 @@ position = Vector2(-167, -36)
 _item_rects = {
 0: NodePath("BoneRect"),
 1: NodePath("AppleRect"),
-2: NodePath("AppleRect")
+2: NodePath("KeyRect")
 }
 
 [node name="PaletteLayer" parent="." unique_id=1225210779 instance=ExtResource("10_e3hyu")]
