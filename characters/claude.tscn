@@ -2,77 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://c12fs8m3bgscb" path="res://art/claude.png" id="1_fwbh6"]
 [ext_resource type="Script" uid="uid://0du8x33j7c15" path="res://scripts/claude.gd" id="2_5jlqw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5jlqw"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(0, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8vigo"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(10, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fwbh6"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(20, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fjoo2"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(30, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ri4mj"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(40, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0ois"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(50, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oyghw"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(60, 0, 10, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sub7y"]
-atlas = ExtResource("1_fwbh6")
-region = Rect2(70, 0, 10, 10)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_37qwj"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5jlqw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8vigo")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fwbh6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fjoo2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ri4mj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l0ois")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oyghw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sub7y")
-}],
-"loop": 1,
-"name": &"dying",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="3_fjoo2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwbh6"]
+size = Vector2(8, 8)
 
 [node name="Claude" type="CharacterBody2D" unique_id=1545525543]
 y_sort_enabled = true
@@ -81,11 +14,21 @@ can_leave_room = false
 ignore_others = true
 metadata/_custom_type_script = "uid://dogw1b3y46i76"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1823286351]
-sprite_frames = SubResource("SpriteFrames_37qwj")
-autoplay = "default"
-frame_progress = 0.8713813
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1091665376]
+position = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_fwbh6")
-disabled = true
+
+[node name="RegularCharacterSprite" type="Sprite2D" parent="." unique_id=519698711]
+position = Vector2(4, 4)
+texture = ExtResource("1_fwbh6")
+hframes = 8
+script = ExtResource("3_fjoo2")
+_end_frame = 2
+
+[node name="DyingCharacterSprite" type="Sprite2D" parent="." unique_id=1577343739]
+position = Vector2(4, 4)
+texture = ExtResource("1_fwbh6")
+hframes = 8
+script = ExtResource("3_fjoo2")
+_start_frame = 2
+_end_frame = 7

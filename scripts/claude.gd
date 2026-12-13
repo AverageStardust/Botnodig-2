@@ -1,6 +1,7 @@
 extends Entity
 
-@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _regular_sprite: CharacterSprite = $RegularCharacterSprite
+@onready var _dying_sprite: CharacterSprite = $DyingCharacterSprite
 
 var next_move: Vector2
 var stop_moving = false
@@ -8,7 +9,10 @@ var _possible_directions = [-1, 1]
 
 # # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	next_move = Vector2(1, 0)	
+	_regular_sprite.visible = true
+	_dying_sprite.visible = false
+
+	next_move = Vector2(1, 0)
 
 	super._ready()
 
@@ -33,4 +37,8 @@ func _on_ran_into(node: Node2D):
 	if node is ClaudePainting:
 		# node.talk_towards(global_position)
 
-		_sprite.play("dying")
+		# _sprite.play("dying")
+
+		_regular_sprite.visible = false
+		_dying_sprite.visible = true
+		
