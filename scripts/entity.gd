@@ -105,7 +105,7 @@ func _move_if_allowed(offset: Vector2) -> bool:
 			return false
 		elif blocking_bodies.size() == 1 and not ignore_others:
 			var body = blocking_bodies[0].collider
-			if body is Entity:
+			if body is Entity and body.ignore_others == false:
 				# Try to push one entity if present.
 				if body.move(offset):
 					body._speed = _speed
