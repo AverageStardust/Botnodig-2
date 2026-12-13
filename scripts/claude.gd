@@ -1,5 +1,7 @@
 extends Entity
 
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 var next_move: Vector2
 var stop_moving = false
 var _possible_directions = [-1, 1]
@@ -26,3 +28,9 @@ func _physics_process(_delta: float) -> void:
 			next_move = rand_direction(next_move)
 
 	super._process(_delta)
+
+func _on_ran_into(node: Node2D):
+	if node is ClaudePainting:
+		# node.talk_towards(global_position)
+
+		_sprite.play("dying")

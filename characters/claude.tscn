@@ -84,7 +84,7 @@ metadata/_custom_type_script = "uid://dogw1b3y46i76"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1823286351]
 sprite_frames = SubResource("SpriteFrames_37qwj")
 autoplay = "default"
-frame_progress = 0.26495877
+frame_progress = 0.8713813
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1091665376]
 shape = SubResource("RectangleShape2D_fwbh6")
