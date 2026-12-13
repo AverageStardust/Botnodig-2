@@ -8,6 +8,8 @@ const APPLES_DISPLAY_TIME = 4.0
 
 static var instance: InterfaceLayer
 
+signal dialog_done
+
 @export var _item_rects: Dictionary[Inventory.Item, CountRect]
 
 var _dialog: Dialog = null
@@ -61,6 +63,7 @@ func _advance_dialog():
 	
 	if _finishing_dialog:
 		_dialog = null
+		dialog_done.emit()
 		return
 	
 	var line = _dialog.lines[_dialog.program_counter]

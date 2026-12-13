@@ -3,11 +3,6 @@ class_name Player
 
 @onready var _sprite: CharacterSprite = $CharacterSprite
 
-func _ready() -> void:
-	await get_tree().create_timer(1.0).timeout
-	
-	Inventory.increment_item(Inventory.Item.CLAUDE_KEY, 1)
-
 func _process(_delta: float) -> void:	
 	if not Singleton.interface_has_dialog():
 		# We need seperate dead zones in the x and y axies.

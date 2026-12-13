@@ -2,14 +2,21 @@
 
 [ext_resource type="Script" uid="uid://cb6apugia4hsv" path="res://scripts/lockedDoor.gd" id="1_tjk3x"]
 [ext_resource type="Texture2D" uid="uid://w7mxl2v34hp8" path="res://art/slopDoor.png" id="2_2x3t3"]
+[ext_resource type="Script" uid="uid://cuuml6yxqusvm" path="res://scripts/dialog.gd" id="2_3lq7t"]
 [ext_resource type="AudioStream" uid="uid://comy0uuy6yhrm" path="res://sounds/doorOpen_1.ogg" id="3_3lq7t"]
 [ext_resource type="AudioStream" uid="uid://kli77sbrawd7" path="res://sounds/doorClose_1.ogg" id="4_qbnns"]
+
+[sub_resource type="Resource" id="Resource_3l3gd"]
+script = ExtResource("2_3lq7t")
+lines = Array[String](["*Woof!*", "(I need a key for this door.)"])
+metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hp0ri"]
 size = Vector2(8, 8)
 
 [node name="Door" type="StaticBody2D" unique_id=1101064124]
 script = ExtResource("1_tjk3x")
+_locked_dialog = SubResource("Resource_3l3gd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1986659395]
 position = Vector2(4, 4)

@@ -22,6 +22,9 @@ func interface_set_value(item: Inventory.Item, value: int):
 	if InterfaceLayer.instance != null:
 		InterfaceLayer.instance.set_value(item, value)
 
+func interface_get_dialog_done() -> Signal:
+	return InterfaceLayer.instance.dialog_done
+
 func rooms_get_at(position: Vector2) -> Room:
 	if RoomManager.instance != null:
 		return RoomManager.instance.get_at(position)

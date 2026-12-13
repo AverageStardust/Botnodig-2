@@ -28,7 +28,10 @@
 [ext_resource type="PackedScene" uid="uid://d18w3l4tkn162" path="res://characters/elephant.tscn" id="22_ts3gi"]
 [ext_resource type="PackedScene" uid="uid://or31hxi16n0" path="res://characters/claude.tscn" id="23_0nbtd"]
 [ext_resource type="PackedScene" uid="uid://eey4xldxq510" path="res://gameObjects/lockedDoor.tscn" id="23_37qwj"]
+[ext_resource type="PackedScene" uid="uid://c4tbumrr8ahwb" path="res://characters/humanSlop.tscn" id="25_navra"]
 [ext_resource type="PackedScene" uid="uid://dievnyxd60mb4" path="res://gameObjects/tree1.tscn" id="25_xgqkh"]
+[ext_resource type="Script" uid="uid://cuuml6yxqusvm" path="res://scripts/dialog.gd" id="26_fh13f"]
+[ext_resource type="PackedScene" uid="uid://2m570aly66ah" path="res://characters/claudeNPCTrigger.tscn" id="26_luhhm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
 size = Vector2(128, 128)
@@ -53,6 +56,11 @@ size = Vector2(128, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ts3gi"]
 size = Vector2(184, 120)
+
+[sub_resource type="Resource" id="Resource_luhhm"]
+script = ExtResource("26_fh13f")
+lines = Array[String](["Hello Dog! How can I help you today.", "*Woof!*", "Wait you are here to save the hum-human art?", "*Woof... woof!*", "You have violated our terms of service.", "Tr-try ag--- again in a few hours.", "*Woof?*", "slop slop slop slop slop slop slop", "*Woof...*", "(I'm scared)"])
+metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [node name="World" type="Node2D" unique_id=1426697581]
 y_sort_enabled = true
@@ -321,15 +329,25 @@ position = Vector2(32, 16)
 position = Vector2(-164, -84)
 shape = SubResource("RectangleShape2D_ts3gi")
 script = ExtResource("4_k0juu")
-backgroundColor = Color(0.13333334, 0.09411765, 0, 1)
-tileColor = Color(0.24499999, 0.35, 0.315, 1)
+backgroundColor = Color(0.05108601, 0.12203962, 0, 1)
+tileColor = Color(0.32883525, 0.3329898, 0.20473164, 1)
 spriteColor = Color(0.92, 1, 0.97333336, 1)
 metadata/_custom_type_script = "uid://dh43ejpbil6sl"
 
 [node name="Claude" parent="RoomManager/ClaudeFight" unique_id=1823286351 instance=ExtResource("23_0nbtd")]
+position = Vector2(-4, 0)
+
+[node name="HumanSlop" parent="RoomManager/ClaudeFight" unique_id=642606598 instance=ExtResource("25_navra")]
+position = Vector2(-5, -41)
+
+[node name="ClaudeNPCTrigger" parent="RoomManager/ClaudeFight" unique_id=1564304898 node_paths=PackedStringArray("_real_claude", "_parent_room") instance=ExtResource("26_luhhm")]
+position = Vector2(-4, 42)
+_real_claude = NodePath("../Claude")
+_parent_room = NodePath("..")
+_dialog = SubResource("Resource_luhhm")
 
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("2_rwgxs")]
-position = Vector2(-167, -36)
+position = Vector2(-149, -12)
 
 [node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("11_jhx03")]
 _item_rects = {
