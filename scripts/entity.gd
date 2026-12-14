@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Entity
 
 signal ran_into(node: Node2D)
+signal pushed(node: Node2D)
 
 const GRID_SIZE = 8
 const MAX_SPEED = 36.0
@@ -107,6 +108,7 @@ func _move_if_allowed(offset: Vector2) -> bool:
 				# Try to push one entity if present.
 				if body.move(offset):
 					body._speed = _speed
+					pushed.emit(body)
 				else:
 					return false
 			else:

@@ -62,5 +62,9 @@ stream = SubResource("AudioStreamRandomizer_2lhdj")
 volume_db = -11.0
 max_polyphony = 4
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=894015011]
-vertices = PackedVector2Array(0, 0, 0, 8, 8, 8, 8, 0)
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=894015011 groups=["Nav"]]
+position = Vector2(4, 4)
+radius = 4.0
+vertices = PackedVector2Array(-4, -4, -4, 4, 4, 4, 4, -4)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

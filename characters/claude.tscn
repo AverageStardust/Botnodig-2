@@ -36,6 +36,9 @@ _start_frame = 2
 _end_frame = 7
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=493056053]
-path_desired_distance = 1.0
+path_desired_distance = 4.0
+target_desired_distance = 4.0
 path_postprocessing = 1
+avoidance_enabled = true
+neighbor_distance = 50.0
 debug_enabled = true
