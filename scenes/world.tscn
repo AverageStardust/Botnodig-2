@@ -61,7 +61,7 @@ size = Vector2(184, 120)
 
 [sub_resource type="Resource" id="Resource_4kbfs"]
 script = ExtResource("26_fh13f")
-lines = Array[String](["AHHHH!!!!!", "Not the human slop!!!", "slop slop slop slop slop", "You have -- you have vio--", "He-Hello there, Dog!", "* Woof! *", "(Cya sucker!)", "#ending"])
+lines = Array[String](["AHHHH!!!!!", "Not the human slop!!!", "slop slop slop slop slop", "You have -- you have vio--", "He-Hello there, Dog!", "Prompt: end my mysery. make no mistakes.", "* Woof! *", "(Cya sucker!)", "#ending"])
 metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="Resource" id="Resource_luhhm"]
