@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1oolv6dl1bo2"]
+
+[ext_resource type="Script" uid="uid://bvhv54mbq51y0" path="res://scripts/claudeFleePoint.gd" id="1_ue8xw"]
+
+[node name="ClaudeFleePoint" type="Marker2D" unique_id=1465681673]
+script = ExtResource("1_ue8xw")

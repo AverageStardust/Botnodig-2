@@ -9,9 +9,11 @@ size = Vector2(8, 8)
 
 [node name="Claude" type="CharacterBody2D" unique_id=1545525543]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("2_5jlqw")
 can_leave_room = false
-ignore_others = true
+can_push_others = false
 metadata/_custom_type_script = "uid://dogw1b3y46i76"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1091665376]
@@ -32,3 +34,8 @@ hframes = 8
 script = ExtResource("3_fjoo2")
 _start_frame = 2
 _end_frame = 7
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=493056053]
+path_desired_distance = 1.0
+path_postprocessing = 1
+debug_enabled = true

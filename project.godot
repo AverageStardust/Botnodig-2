@@ -33,6 +33,7 @@ window/stretch/mode="canvas_items"
 PuzzleInputs=""
 PuzzleResets=""
 PuzzleLocks=""
+Nav=""
 
 [godots]
 

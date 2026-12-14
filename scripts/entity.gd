@@ -11,7 +11,7 @@ const ACCELERATION = 12.0
 @export var slip_sound: AudioStreamPlayer2D
 @export var is_moveable: bool = true
 @export var can_leave_room: bool = true
-@export var ignore_others: bool = false
+@export var can_push_others: bool = true
 
 var _grid_position: Vector2
 var _future_grid_position: Vector2
@@ -84,28 +84,26 @@ func _move_if_allowed(offset: Vector2) -> bool:
 	
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsPointQueryParameters2D.new()
+	query.collision_mask = collision_mask
 	
 	# If moving, check both current and future position.
 	if _future_grid_position != _grid_position:
 		# Don't move if there is anything in the way.
 		query.position = get_current_grid_position() + offset
-		if _has_blocking_bodies(space_state, query):
+		if _get_primary_blocking_body(space_state, query) != null:
 			return false
 		
 		# Don't move if there will be anything in the way.
 		query.position = get_target_grid_position() + offset
-		if _has_blocking_bodies(space_state, query):
+		if _get_primary_blocking_body(space_state, query) != null:
 			return false
 	else:
 		query.position = get_current_grid_position() + offset
-		var blocking_bodies = space_state.intersect_point(query, 2)
 		
 		# Don't move if there are multible entities, or any non-entities in the way.
-		if blocking_bodies.size() > 1:
-			return false
-		elif blocking_bodies.size() == 1 and not ignore_others:
-			var body = blocking_bodies[0].collider
-			if body is Entity and body.ignore_others == false:
+		var body = _get_primary_blocking_body(space_state, query)
+		if body != null:
+			if body is Entity and can_push_others:
 				# Try to push one entity if present.
 				if body.move(offset):
 					body._speed = _speed
@@ -127,14 +125,16 @@ func _move_if_allowed(offset: Vector2) -> bool:
 	
 	return true
 
-func _has_blocking_bodies(space_state, query):
+func _get_primary_blocking_body(space_state, query):
 	var blocking_bodies = space_state.intersect_point(query)
-	if blocking_bodies.size() > 0:
-		var body = blocking_bodies[0].collider
-		if ignore_others and body is Entity:
-			return false
+	
+	for body in blocking_bodies:
+		var collider = body.collider
+
+		if collider == self:
+			continue
 		else:
-			return true
+			return collider
 
 func get_current_grid_position():
 	return _grid_position + Vector2(GRID_SIZE, GRID_SIZE) / 2 

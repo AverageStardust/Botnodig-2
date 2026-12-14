@@ -96,7 +96,9 @@ texture_region_size = Vector2i(160, 160)
 
 [resource]
 tile_size = Vector2i(160, 160)
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
+navigation_layer_0/layers = 1
 custom_data_layer_0/name = "slipery"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_anfm0")

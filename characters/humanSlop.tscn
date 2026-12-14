@@ -1,31 +1,21 @@
 [gd_scene format=3 uid="uid://c4tbumrr8ahwb"]
 
 [ext_resource type="Script" uid="uid://cxjcjhjbrhhr6" path="res://scripts/humanSlop.gd" id="1_3l3gd"]
-[ext_resource type="Texture2D" uid="uid://csfktpjh2fwm8" path="res://art/slopCat.png" id="3_s3pa7"]
+[ext_resource type="Texture2D" uid="uid://bj8nn4xafi1ya" path="res://art/human_slop.png" id="2_3l3gd"]
 [ext_resource type="Script" uid="uid://db0si68iqf5xh" path="res://scripts/characterSprite.gd" id="4_std2w"]
 [ext_resource type="AudioStream" uid="uid://xlhdxhx0bdv6" path="res://sounds/jingles_PIZZI09.ogg" id="5_wiaod"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w5mpm"]
-size = Vector2(8, 8)
-
-[sub_resource type="Gradient" id="Gradient_s3pa7"]
-offsets = PackedFloat32Array(0, 0.6840278)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_std2w"]
-gradient = SubResource("Gradient_s3pa7")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
+size = Vector2(26, 34)
 
 [node name="HumanSlop" type="StaticBody2D" unique_id=642606598]
 script = ExtResource("1_3l3gd")
 metadata/_custom_type_script = "uid://drgng4ldk8h4f"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2036026487]
-position = Vector2(4, 4)
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("3_s3pa7")
-hframes = 2
+position = Vector2(3.9999998, 3.9999998)
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("2_3l3gd")
 script = ExtResource("4_std2w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989001292]
@@ -36,9 +26,3 @@ shape = SubResource("RectangleShape2D_w5mpm")
 position = Vector2(4, 8)
 stream = ExtResource("5_wiaod")
 volume_db = -8.0
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=210689259]
-position = Vector2(4, 4)
-scale = Vector2(0.364, 0.384)
-shadow_enabled = true
-texture = SubResource("GradientTexture2D_std2w")

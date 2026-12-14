@@ -35,6 +35,7 @@ stream_2/stream = ExtResource("11_g0tf4")
 stream_3/stream = ExtResource("10_5nrxv")
 
 [node name="Crate" type="CharacterBody2D" unique_id=1202694334 node_paths=PackedStringArray("move_sound", "slip_sound") groups=["PuzzleLocks", "PuzzleResets"]]
+collision_layer = 3
 script = ExtResource("1_rb2yb")
 move_sound = NodePath("MoveSound")
 slip_sound = NodePath("SlipSound")
@@ -60,3 +61,6 @@ position = Vector2(4, 8)
 stream = SubResource("AudioStreamRandomizer_2lhdj")
 volume_db = -11.0
 max_polyphony = 4
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=894015011]
+vertices = PackedVector2Array(0, 0, 0, 8, 8, 8, 8, 0)
