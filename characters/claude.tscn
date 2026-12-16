@@ -37,7 +37,7 @@ _end_frame = 7
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=493056053]
 path_desired_distance = 4.0
-target_desired_distance = 6.0
+target_desired_distance = 8.0
 path_postprocessing = 1
 simplify_path = true
 simplify_epsilon = 2.0
