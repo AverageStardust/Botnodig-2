@@ -360,6 +360,45 @@ position = Vector2(32, 16)
 [node name="BabyElephant18" parent="RoomManager/ElephantRoom" unique_id=938813464 instance=ExtResource("21_munwf")]
 position = Vector2(-8, -48)
 
+[node name="BabyElephant19" parent="RoomManager/ElephantRoom" unique_id=2126230952 instance=ExtResource("21_munwf")]
+position = Vector2(-56, 16)
+
+[node name="BabyElephant20" parent="RoomManager/ElephantRoom" unique_id=1373482504 instance=ExtResource("21_munwf")]
+position = Vector2(-24, -24)
+
+[node name="BabyElephant21" parent="RoomManager/ElephantRoom" unique_id=1647580761 instance=ExtResource("21_munwf")]
+position = Vector2(-24, 8)
+
+[node name="BabyElephant22" parent="RoomManager/ElephantRoom" unique_id=780740269 instance=ExtResource("21_munwf")]
+position = Vector2(8, 0)
+
+[node name="BabyElephant23" parent="RoomManager/ElephantRoom" unique_id=2000357704 instance=ExtResource("21_munwf")]
+position = Vector2(8, -48)
+
+[node name="BabyElephant24" parent="RoomManager/ElephantRoom" unique_id=1870502728 instance=ExtResource("21_munwf")]
+position = Vector2(40, -56)
+
+[node name="BabyElephant25" parent="RoomManager/ElephantRoom" unique_id=1299985356 instance=ExtResource("21_munwf")]
+position = Vector2(16, -32)
+
+[node name="BabyElephant26" parent="RoomManager/ElephantRoom" unique_id=1516352617 instance=ExtResource("21_munwf")]
+position = Vector2(-40, 40)
+
+[node name="BabyElephant27" parent="RoomManager/ElephantRoom" unique_id=2107371357 instance=ExtResource("21_munwf")]
+position = Vector2(-64, -8)
+
+[node name="BabyElephant28" parent="RoomManager/ElephantRoom" unique_id=2024642922 instance=ExtResource("21_munwf")]
+position = Vector2(8, 32)
+
+[node name="BabyElephant29" parent="RoomManager/ElephantRoom" unique_id=1153666434 instance=ExtResource("21_munwf")]
+position = Vector2(40, 40)
+
+[node name="BabyElephant30" parent="RoomManager/ElephantRoom" unique_id=1937566696 instance=ExtResource("21_munwf")]
+position = Vector2(-16, 24)
+
+[node name="BabyElephant31" parent="RoomManager/ElephantRoom" unique_id=450577958 instance=ExtResource("21_munwf")]
+position = Vector2(-64, 40)
+
 [node name="ClaudeFight" type="CollisionShape2D" parent="RoomManager" unique_id=1036723900]
 position = Vector2(-164, -88)
 shape = SubResource("RectangleShape2D_ts3gi")
@@ -525,7 +564,7 @@ position = Vector2(32, -32)
 _dialog = SubResource("Resource_f17e3")
 
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("2_rwgxs")]
-position = Vector2(48, 48)
+position = Vector2(56, 56)
 
 [node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("11_jhx03")]
 _item_rects = {
