@@ -32,8 +32,6 @@
 [ext_resource type="PackedScene" uid="uid://dievnyxd60mb4" path="res://gameObjects/tree1.tscn" id="25_xgqkh"]
 [ext_resource type="Script" uid="uid://cuuml6yxqusvm" path="res://scripts/dialog.gd" id="26_fh13f"]
 [ext_resource type="PackedScene" uid="uid://2m570aly66ah" path="res://characters/claudeNPCTrigger.tscn" id="26_luhhm"]
-[ext_resource type="Script" uid="uid://dmp25koj5ggvm" path="res://scripts/claudeNavigationRegion.gd" id="28_4kbfs"]
-[ext_resource type="Script" uid="uid://cj1h4djy6t6gb" path="res://scripts/orGate.gd" id="28_rup4s"]
 [ext_resource type="PackedScene" uid="uid://ds2vcsuj0l8qt" path="res://characters/pixelSaxophone.tscn" id="34_4kbfs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
