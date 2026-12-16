@@ -366,6 +366,7 @@ NodePath("../PressurePlateSR1"): Vector2(-100, -116),
 NodePath("../PaintingLockedDoor"): Vector2(-230, -62),
 NodePath("../OrGate"): Vector2(-224, -128)
 }
+is_moveable = null
 
 [node name="HumanSlop" parent="RoomManager/ClaudeFight" unique_id=642606598 instance=ExtResource("25_navra")]
 position = Vector2(-68, 36)
@@ -420,7 +421,7 @@ end_position = Vector2(0, 12)
 [node name="NavigationLink2D3" type="NavigationLink2D" parent="RoomManager/ClaudeFight/NavigationRegion2D" unique_id=1453300811]
 position = Vector2(-64, 4)
 start_position = Vector2(0, -4)
-end_position = Vector2(0, 12)
+end_position = Vector2(0, 20)
 
 [node name="CrateBlock3" parent="RoomManager/ClaudeFight" unique_id=1824934040 instance=ExtResource("5_71j4m")]
 position = Vector2(12, -32)
