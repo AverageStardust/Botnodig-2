@@ -13,6 +13,7 @@ const ACCELERATION = 12.0
 @export var is_moveable: bool = true
 @export var can_leave_room: bool = true
 @export var can_push_others: bool = true
+@export var advanced_hit_detection: bool = false
 
 var _grid_position: Vector2
 var _future_grid_position: Vector2
@@ -143,3 +144,6 @@ func get_current_grid_position():
 
 func get_target_grid_position():
 	return _future_grid_position + Vector2(GRID_SIZE, GRID_SIZE) / 2 
+
+func get_is_moving():
+	return _is_moving_horizontal or _is_moving_vertical
