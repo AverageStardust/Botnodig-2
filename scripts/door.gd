@@ -12,6 +12,8 @@ var _progress: float = 0
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _open_sound: AudioStreamPlayer2D = $OpenSound
 @onready var _close_sound: AudioStreamPlayer2D = $CloseSound
+@onready var _original_collision_layer = self.collision_layer
+@onready var _original_collision_mask = self.collision_mask
 
 func _ready() -> void:
 	if input != null:
@@ -31,8 +33,8 @@ func _process(delta: float) -> void:
 	elif old_progress > 2.0 && _progress < 2.0:
 		_close_sound.play()
 	
-	collision_layer = 0 if _progress >= 2.5 else 1
-	collision_mask = 0 if _progress >= 2.5 else 1
+	collision_layer = 0 if _progress >= 2.5 else _original_collision_layer
+	collision_mask = 0 if _progress >= 2.5 else _original_collision_mask
 
 func _on_input(active: bool):
 	_is_open = active

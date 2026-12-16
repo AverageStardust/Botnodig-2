@@ -14,7 +14,7 @@ const DIRECTION_CHANGE_COOLDOWN = 100 # ms
 var _next_move: Vector2
 var _stop_moving = true
 var _is_pathfinding: bool = false
-var _pathfinding_target: Vector2
+var _pathfinding_target: Node
 var _last_position: Vector2
 var _possible_directions = [-1, 1]
 var _last_direction_change: int = 0
@@ -47,15 +47,16 @@ func _physics_process(_delta: float) -> void:
 	if _stop_moving == false:
 		if _is_pathfinding:
 			var next_path_position: Vector2 = _pathfinding_agent.get_next_path_position()
+
 			if _last_position == position or _pathfinding_agent.is_target_reached():
 				_pathfinding_agent.target_position = position
-				_pathfinding_agent.target_position = _pathfinding_target
+				_pathfinding_agent.target_position = _flee_events[_pathfinding_target]
 
 			var current_agent_position: Vector2 = global_position
-			var direction = current_agent_position.direction_to(next_path_position)
+			var direction = round(current_agent_position.direction_to(next_path_position))
 
-			move(round(direction))
-		else:
+			move(direction)
+		elif not get_is_moving():
 			var move_status = move(_next_move)
 
 			if Time.get_ticks_msec() - _last_direction_change > DIRECTION_CHANGE_COOLDOWN and (not move_status or randf() > (1 - RANDOM_MOVEMENT_CHANCE)):
@@ -80,17 +81,20 @@ func _dialog_done():
 func _on_flee_trigger(status: bool, node: Node):
 	await get_tree().create_timer(1.0).timeout
 
-	_pathfinding_target = _flee_events[node]
-	_is_pathfinding = true
-	_pathfinding_agent.target_position = _pathfinding_target
-
-	node.output.disconnect(_triggers[node])
-	_triggers.erase(node)
+	if status:
+		_pathfinding_target = node
+		_is_pathfinding = true
+		_pathfinding_agent.target_position = _flee_events[_pathfinding_target]
+	else:
+		_is_pathfinding = false
+		_pathfinding_agent.target_position = position
 
 func _on_pathfinding_complete():
 	_is_pathfinding = false
 
-	print(len(_triggers))
+	if _pathfinding_agent.is_target_reached():
+		_pathfinding_target.output.disconnect(_triggers[_pathfinding_target])
+		_triggers.erase(_pathfinding_target)
 
 	if len(_triggers) == 0:
 		_claude_die()
