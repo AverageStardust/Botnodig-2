@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://csg6pny2ejice" path="res://art/slopInterfaceBox.png" id="3_48bn2"]
 [ext_resource type="Texture2D" uid="uid://4ilukru4qe3s" path="res://art/apple.png" id="4_4pyre"]
 [ext_resource type="Script" uid="uid://debk2mn3w0vpo" path="res://scripts/count_rect.gd" id="5_4pyre"]
-[ext_resource type="Texture2D" uid="uid://d3gkyixeq72kg" path="res://icon.svg" id="6_cyvap"]
+[ext_resource type="Texture2D" uid="uid://bxn2dlt72sbsy" path="res://art/key.png" id="6_cyvap"]
 
 [node name="InterfaceLayer" type="CanvasLayer" unique_id=649183167 node_paths=PackedStringArray("_item_rects")]
 script = ExtResource("1_fwfc1")
