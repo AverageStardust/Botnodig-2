@@ -8,9 +8,9 @@ func ground_is_slipery(location: Vector2) -> bool:
 	
 	return false
 
-func interface_set_dialog(dialog: Dialog, sprite: CharacterSprite = null):
+func interface_set_dialog(dialog: Dialog, sprite: CharacterSprite = null, collider: CollisionShape2D = null):
 	if InterfaceLayer.instance != null:
-		InterfaceLayer.instance.set_dialog(dialog, sprite)
+		InterfaceLayer.instance.set_dialog(dialog, sprite, collider)
 
 func interface_has_dialog() -> bool:
 	if InterfaceLayer.instance != null:

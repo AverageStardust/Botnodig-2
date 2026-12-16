@@ -14,6 +14,7 @@ signal dialog_done
 
 var _dialog: Dialog = null
 var _dialog_sprite: CharacterSprite = null
+var _dialog_collider: CollisionShape2D = null
 var _finishing_dialog = false
 
 @onready var _dialog_rect: NinePatchRect = $DialogRect
@@ -40,9 +41,10 @@ func _process(delta: float) -> void:
 	else:
 		_dialog_rect.modulate.a = move_toward(_dialog_rect.modulate.a, 0, delta * FADE_SPEED)
 
-func set_dialog(dialog: Dialog, sprite: CharacterSprite = null):
+func set_dialog(dialog: Dialog, sprite: CharacterSprite = null, collider: CollisionShape2D = null):
 	_dialog = dialog
 	_dialog_sprite = sprite
+	_dialog_collider = collider
 	_finishing_dialog = false
 	_advance_dialog()
 
@@ -100,8 +102,10 @@ func process_command(command: String) -> bool:
 			if item != -1:
 				_show_item(item)
 		"sprite":
-			_dialog_sprite.hframes = int(tokens[1])
-			_dialog_sprite.texture = load(tokens[2])
+			_dialog_collider.position = Vector2(int(tokens[1]), int(tokens[2]))
+			_dialog_collider.shape.size = Vector2(int(tokens[3]), int(tokens[4]))
+			_dialog_sprite.hframes = int(tokens[5])
+			_dialog_sprite.texture = load(tokens[6])
 		"goto":
 			_dialog.program_counter = int(tokens[1]) - 1
 		"done":
