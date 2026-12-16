@@ -77,7 +77,7 @@ func _claude_die():
 func _dialog_done():
 	queue_free()
 
-	func _on_flee_trigger(status: bool, node: Node):
+func _on_flee_trigger(status: bool, node: Node):
 	await get_tree().create_timer(1.0).timeout
 
 	_pathfinding_target = _flee_events[node]
