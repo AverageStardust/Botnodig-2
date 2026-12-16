@@ -9,6 +9,7 @@
 size = Vector2(26, 34)
 
 [node name="HumanSlop" type="StaticBody2D" unique_id=642606598]
+z_index = -1
 script = ExtResource("1_3l3gd")
 metadata/_custom_type_script = "uid://drgng4ldk8h4f"
 
