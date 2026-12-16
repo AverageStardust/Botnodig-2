@@ -12,10 +12,6 @@ size = Vector2(8, 8)
 script = ExtResource("1_siytc")
 metadata/_custom_type_script = "uid://drgng4ldk8h4f"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73997224]
-position = Vector2(4, 4)
-shape = SubResource("RectangleShape2D_7clb1")
-
 [node name="DialogSound" type="AudioStreamPlayer2D" parent="." unique_id=1128053655]
 position = Vector2(4, 8)
 stream = ExtResource("2_oxa1h")
@@ -27,3 +23,15 @@ position = Vector2(4, 4)
 texture = ExtResource("3_wtv5m")
 hframes = 8
 script = ExtResource("4_x1mfl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73997224]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_7clb1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1049000819]
+position = Vector2(-4, 12)
+shape = SubResource("RectangleShape2D_7clb1")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1230455479]
+position = Vector2(12, 12)
+shape = SubResource("RectangleShape2D_7clb1")
