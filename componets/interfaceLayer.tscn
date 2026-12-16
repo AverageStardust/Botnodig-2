@@ -6,13 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://4ilukru4qe3s" path="res://art/apple.png" id="4_4pyre"]
 [ext_resource type="Script" uid="uid://debk2mn3w0vpo" path="res://scripts/count_rect.gd" id="5_4pyre"]
 [ext_resource type="Texture2D" uid="uid://bxn2dlt72sbsy" path="res://art/key.png" id="6_cyvap"]
+[ext_resource type="Texture2D" uid="uid://cy40mdooqmsgo" path="res://art/fancyFeast.png" id="7_4s4i2"]
 
 [node name="InterfaceLayer" type="CanvasLayer" unique_id=649183167 node_paths=PackedStringArray("_item_rects")]
 script = ExtResource("1_fwfc1")
 _item_rects = {
 0: NodePath("BoneRect"),
 1: NodePath("AppleRect"),
-2: NodePath("KeyRect")
+2: NodePath("KeyRect"),
+3: NodePath("FeastRect")
 }
 
 [node name="DialogRect" type="NinePatchRect" parent="." unique_id=315459321]
@@ -161,3 +163,42 @@ offset_top = 30.0
 offset_right = 360.0
 offset_bottom = 190.0
 texture = ExtResource("6_cyvap")
+
+[node name="FeastRect" type="NinePatchRect" parent="." unique_id=1964011108]
+modulate = Color(1, 1, 1, 0)
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 412.0
+offset_bottom = 228.0
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_48bn2")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("5_4pyre")
+
+[node name="Count" type="Label" parent="FeastRect" unique_id=1003233898]
+custom_minimum_size = Vector2(8, 12)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 20.0
+scale = Vector2(20, 20)
+theme_override_colors/font_outline_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 11
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="FeastRect" unique_id=410263628]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 30.0
+offset_right = 360.0
+offset_bottom = 190.0
+texture = ExtResource("7_4s4i2")

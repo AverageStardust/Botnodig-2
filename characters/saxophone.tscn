@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_j8p4p"]
 script = ExtResource("2_d0h4p")
-lines = Array[String](["* Aarf woof woof? *", "(What are you, a crack pipe?)", "How rude, I'm clearly a saxophone!", "Can't you see the musical notes floating out of my bell?", "I'm the one that plays a jingle when you finish a puzzle, you ungrateful dog.", "* Woof baark baark? *", "(Wait and you can speak English too?)", "* Buhomu hooooom *", "(Oh my bad.)", "* Bhoom, hoooooooom. Buhoomu hoom *", "(Wait, I have something for you. I found it in my spit valve.)", "[You got a slimy bone] #give 1 BONE #done", "* Buhomu hooooom *", "(Go solve more puzzles, I want to play a little tune) #done #goto 12"])
+lines = Array[String](["* Buhomu hooom *", "(I'm hiding here, whenever I leave it pixelizes me again.)", "* Buhomu hooooom *", "(Thank goodness I know how to go back to normal.)", "* Hooom Buuhhh *", "(Now take this can, it stinks of fish.)", "[You got a can of Fancy Feast] #give 1 FANCY_FEAST #done", "* Hooom Buuuhhh! *", "(Leave me here in peace!) #done #goto 7"])
 metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lhdj"]
