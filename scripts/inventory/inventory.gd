@@ -11,8 +11,6 @@ var _inventory: Array[int]
 func _ready():
 	_inventory.resize(Item.size())
 
-	_inventory[Item.CLAUDE_KEY] = 1
-
 func increment_item(item: Item, increment: int):
 	_inventory[item] += increment
 	Singleton.interface_set_value(item, _inventory[item])

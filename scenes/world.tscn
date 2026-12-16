@@ -61,12 +61,12 @@ size = Vector2(184, 128)
 
 [sub_resource type="Resource" id="Resource_4kbfs"]
 script = ExtResource("26_fh13f")
-lines = Array[String](["AHHHH!!!!!", "Not the human slop!!!", "slop slop slop slop slop", "You have -- you have vio--", "He-Hello there, Dog!", "Prompt: end my mysery. make no mistakes.", "* Woof! *", "(Cya sucker!)", "#ending"])
+lines = Array[String](["AHHHH!!!!!", "Not the human slop!!!", "slop s█op slop slop slop █カo*", "You have -- you have vio --", "He-Hel█o there, Dog! ン", "Prompt: end my-- misery. make no mistakes.", "* Woof! *", "(Cya sucker!)", "#ending"])
 metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="Resource" id="Resource_luhhm"]
 script = ExtResource("26_fh13f")
-lines = Array[String](["Hello Dog! How can I help you today.", "*Woof!*", "Wait you are here to save the hum-human art?", "*Woof... woof!*", "You have violated our terms of service.", "Tr-try ag--- again in a few hours.", "*Woof?*", "slop slop slop slop slop slop slop", "*Woof...*", "(I'm scared)"])
+lines = Array[String](["Hello Dog! How can I help you today.", "*Woof!*", "Wait you are here to save the hum-human art?", "*Woof... woof!*", "You have violated our terms of service.", "Tr-try ag--- again in a few hours.", "*Woof?*", "(Try What?)", "slop slop sl*p sl█p █*█op s██ホ █*█ホ ", "*Woof...*", "(I'm scared)"])
 metadata/_custom_type_script = "uid://cuuml6yxqusvm"
 
 [sub_resource type="Resource" id="Resource_fh13f"]
@@ -525,7 +525,7 @@ position = Vector2(32, -32)
 _dialog = SubResource("Resource_f17e3")
 
 [node name="Player" parent="." unique_id=2016339557 instance=ExtResource("2_rwgxs")]
-position = Vector2(256, -112)
+position = Vector2(48, 48)
 
 [node name="InterfaceLayer" parent="." unique_id=649183167 node_paths=PackedStringArray("_item_rects") instance=ExtResource("11_jhx03")]
 _item_rects = {
